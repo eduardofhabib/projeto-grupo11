@@ -1,0 +1,98 @@
+{
+  "repositorio_stack_overflow": "https://github.com/StackExchange/Survey",
+  "commit_stack_overflow": "9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7",
+  "fuso_coleta": "America/Sao_Paulo",
+  "fontes": [
+    {
+      "arquivo": "stackoverflow_2025.csv.gz",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2025/results.csv",
+      "formato_original": "CSV",
+      "papel": "principal",
+      "publicador": "Stack Overflow",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 140893245,
+      "sha256_original": "2d1f65308877282edfb4470520eabbc08cb499118432a3dcec6a66c086aa2baa",
+      "bytes_armazenados": 15962621,
+      "sha256_arquivo": "edeff6f3676ae87091a602b8246bcb597107295cd1a671835dfe051d9eea014e",
+      "compressao": "gzip sem perda; CSV original intacto"
+    },
+    {
+      "arquivo": "stackoverflow_2024.csv.gz",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2024/results.csv",
+      "formato_original": "CSV",
+      "papel": "nova",
+      "publicador": "Stack Overflow",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 159525875,
+      "sha256_original": "7f2c2dbf6989d00b80a7351de4bb3af4b52b21cc52d5c947891bbc4f4e5cbe49",
+      "bytes_armazenados": 16849848,
+      "sha256_arquivo": "66767c7fb773e4f67297f47ee356a67ec59c730d6b83eee2934d4aec07728973",
+      "compressao": "gzip sem perda; CSV original intacto"
+    },
+    {
+      "arquivo": "schema_2025.csv",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2025/schema.csv",
+      "formato_original": "CSV",
+      "papel": "nova: dicionário",
+      "publicador": "Stack Overflow",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 30403,
+      "sha256_original": "1d24951e04eab46c6f9fecef6ce8e6b32a0a14a3f0eecdcf62f70833a74b3ff8",
+      "bytes_armazenados": 30403,
+      "sha256_arquivo": "1d24951e04eab46c6f9fecef6ce8e6b32a0a14a3f0eecdcf62f70833a74b3ff8",
+      "compressao": null
+    },
+    {
+      "arquivo": "schema_2024.csv",
+      "url": "https://media.githubusercontent.com/media/StackExchange/Survey/9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7/packages/archive/2024/schema.csv",
+      "formato_original": "CSV",
+      "papel": "apoio: dicionário",
+      "publicador": "Stack Overflow",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 12503,
+      "sha256_original": "d9c03fd43949dd9b0fea4847894c4011a6fe3c4390d5d8c48e078a8bfe623833",
+      "bytes_armazenados": 12503,
+      "sha256_arquivo": "d9c03fd43949dd9b0fea4847894c4011a6fe3c4390d5d8c48e078a8bfe623833",
+      "compressao": null
+    },
+    {
+      "arquivo": "banco_mundial_pib_ppc_2024_2025.json",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.CD?date=2024:2025&format=json&per_page=20000&source=2",
+      "formato_original": "JSON/API",
+      "papel": "nova",
+      "publicador": "Banco Mundial",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 128968,
+      "sha256_original": "8f71d55552c58a85baca2f17deb4359a045d6e786213bacc0297d638ad9029f5",
+      "bytes_armazenados": 128968,
+      "sha256_arquivo": "8f71d55552c58a85baca2f17deb4359a045d6e786213bacc0297d638ad9029f5",
+      "compressao": null
+    },
+    {
+      "arquivo": "banco_mundial_paises.json",
+      "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+      "formato_original": "JSON/API",
+      "papel": "apoio: códigos e regiões",
+      "publicador": "Banco Mundial",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 113954,
+      "sha256_original": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+      "bytes_armazenados": 113954,
+      "sha256_arquivo": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+      "compressao": null
+    },
+    {
+      "arquivo": "banco_mundial_indicador_ppc.json",
+      "url": "https://api.worldbank.org/v2/indicator/NY.GDP.PCAP.PP.CD?format=json",
+      "formato_original": "JSON/API",
+      "papel": "apoio: metadados",
+      "publicador": "Banco Mundial",
+      "coletado_em": "2026-12-01T21:59:37-03:00",
+      "bytes_originais": 2659,
+      "sha256_original": "a95c4834552a80e2c6b755c22e887d401d7930c2b97453f76fc063108a4a1a8d",
+      "bytes_armazenados": 2659,
+      "sha256_arquivo": "a95c4834552a80e2c6b755c22e887d401d7930c2b97453f76fc063108a4a1a8d",
+      "compressao": null
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Continuidade, escopo e pendências de entrega
+
+## Evidências consultadas
+
+1. [Disciplina DATA SCIENCE no AVA](https://avagrad.unievangelica.edu.br/course/view.php?id=16237).
+2. Projeto Final — 3ª VA, Semana 15: exige manter o mesmo tema/dataset e a estrutura de pastas, com fontes sugeridas por grupo.
+3. [Atividade avaliada da Semana 10](https://avagrad.unievangelica.edu.br/mod/assign/view.php?id=2965001): contém `Relatorio_Grupo11_Limpeza_Dados.pdf`, enviado em 14/10/2026, sobre **Stack Overflow Developer Survey 2025**.
+4. [Notebook anterior indicado no relatório](https://colab.research.google.com/drive/1-DUp1DaCLsMZTkuLy4cOFMzO_mTXMVgW): foi recuperado para reaproveitar as decisões de limpeza.
+5. [Tarefa CP1 da Semana 16](https://avagrad.unievangelica.edu.br/mod/assign/view.php?id=2981381): prazo de **02/12/2026 às 23h59** e entrega do link do repositório.
+
+Os documentos do AVA exigem autenticação. Suas cópias de trabalho não são publicadas neste repositório. A data de coleta das fontes externas é nova; isso não altera os anos observados nem a fonte principal utilizada anteriormente.
+
+## O que foi preservado e ajustado
+
+- Mesma fonte principal e tema: Grupo 11, mercado de trabalho em TI, Survey 2025.
+- Reaplicação da remoção de todas as respostas repetidas sem `ResponseId`, tratamento de ausentes, derivados, abreviações de países, linguagens, moedas e regras de outliers do notebook anterior.
+- Conferência dos marcos anteriores: 49.191 linhas brutas, 47.344 limpas, 198 colunas e 823 salários sinalizados.
+- Correção de um erro de digitação na célula de contagem de experiências do notebook recuperado; o CP1 foi executado novamente em kernel novo.
+- Os rótulos especiais de anos de experiência em 2024 foram convertidos antes da aplicação dos limites. O ano foi acrescentado à chave para não confundir identificadores de pessoas de edições diferentes.
+- A equivalência exata de todas as perguntas entre edições não é presumida. A EDA futura deve conferir redação, universo de respondentes e respostas possíveis nos schemas/questionários.
+
+## Pendências que dependem dos integrantes
+
+- **Commit de Nícolas:** o enunciado exige contribuição real de cada integrante no histórico. Não se cria um commit com identidade de outra pessoa para simular participação. Nícolas deve revisar um aspecto do trabalho e realizar um commit próprio, por exemplo documentando sua conferência de país/ano e dos motivos de ausência.
+- **Composição do grupo:** esta entrega lista os dois nomes e RAs solicitados. O relatório anterior identificava quatro integrantes, e o enunciado determina que mudanças de grupo sejam autorizadas pelo professor. É necessário confirmar a regularização da composição para dois integrantes; o repositório não declara uma autorização não registrada.
+- **Envio no AVA:** a tarefa recebe o link do GitHub. A existência do repositório não significa que o envio no AVA foi realizado.
+
+As fontes usadas são as sugeridas expressamente para o Grupo 11. Não foi identificada nem criada evidência de uma aprovação individual do professor. Não foi enviada mensagem ao professor ou a outro integrante.
+
+## Como fazer uma contribuição verificável
+
+1. Abra o repositório com a própria conta do GitHub.
+2. Confira um resultado com a fonte e registre sua verificação em um arquivo, por exemplo `docs/revisao_nicolas.md`, indicando o que foi realmente conferido.
+3. Envie a alteração com um commit da própria conta. Em um repositório público, também é possível usar fork e pull request.
+4. Depois da integração da contribuição, confira a aba **Commits** e atualize o checklist do README.
+
+## Próximos checkpoints
+
+O escopo autorizado desta entrega é o CP1. Os próximos entregáveis serão acrescentados quando trabalhados: banco SQLite e consultas (CP2), EDA e painel (CP3), resumo executivo e pitch (entrega final). Arquivos PDF vazios ou resultados fictícios não são usados como substitutos desses entregáveis.

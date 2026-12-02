@@ -1,0 +1,3 @@
+tipo,validacao,linhas_esquerda_antes,linhas_direita,linhas_depois,both,left_only,right_only_no_left,both_com_pib_ausente
+left,many_to_one,112160,434,112160,93909,18251,0,395
+inner,many_to_one,112160,434,93909,93909,18251,0,395

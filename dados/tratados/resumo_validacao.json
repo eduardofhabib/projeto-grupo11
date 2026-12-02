@@ -1,0 +1,22 @@
+{
+  "linhas_2025_brutas": 49191,
+  "linhas_2025_limpas": 47344,
+  "linhas_2024_brutas": 65437,
+  "linhas_2024_limpas": 64816,
+  "linhas_concat": 112160,
+  "linhas_merge_left": 112160,
+  "linhas_merge_inner": 93909,
+  "both": 93909,
+  "left_only": 18251,
+  "both_sem_pib": 395,
+  "respondentes_com_pib": 93514,
+  "motivos": {
+    "chave encontrada e PIB disponível": 93514,
+    "país não informado no survey": 17793,
+    "chave encontrada; PIB não publicado": 395,
+    "economia sem observação na API": 386,
+    "resposta Nomadic: sem país fixo": 72
+  },
+  "validacao": "many_to_one",
+  "multiplicacao_linhas": false
+}

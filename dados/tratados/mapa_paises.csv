@@ -1,0 +1,192 @@
+Country,nome_normalizado,country_code,regra
+United States,UNITED STATES,USA,alias explícito
+United Kingdom,UNITED KINGDOM,GBR,alias explícito
+Canada,CANADA,CAN,nome oficial normalizado
+Norway,NORWAY,NOR,nome oficial normalizado
+Uzbekistan,UZBEKISTAN,UZB,nome oficial normalizado
+Serbia,SERBIA,SRB,nome oficial normalizado
+Poland,POLAND,POL,nome oficial normalizado
+Philippines,PHILIPPINES,PHL,nome oficial normalizado
+Bulgaria,BULGARIA,BGR,nome oficial normalizado
+Switzerland,SWITZERLAND,CHE,nome oficial normalizado
+India,INDIA,IND,nome oficial normalizado
+Germany,GERMANY,DEU,nome oficial normalizado
+Ireland,IRELAND,IRL,nome oficial normalizado
+Italy,ITALY,ITA,nome oficial normalizado
+Ukraine,UKRAINE,UKR,nome oficial normalizado
+Australia,AUSTRALIA,AUS,nome oficial normalizado
+Brazil,BRAZIL,BRA,nome oficial normalizado
+Japan,JAPAN,JPN,nome oficial normalizado
+Austria,AUSTRIA,AUT,nome oficial normalizado
+Iran,IRAN,IRN,alias explícito
+France,FRANCE,FRA,nome oficial normalizado
+Saudi Arabia,SAUDI ARABIA,SAU,nome oficial normalizado
+Romania,ROMANIA,ROU,nome oficial normalizado
+Turkey,TURKEY,TUR,alias explícito
+Nepal,NEPAL,NPL,nome oficial normalizado
+Algeria,ALGERIA,DZA,nome oficial normalizado
+Sweden,SWEDEN,SWE,nome oficial normalizado
+Netherlands,NETHERLANDS,NLD,nome oficial normalizado
+Croatia,CROATIA,HRV,nome oficial normalizado
+Pakistan,PAKISTAN,PAK,nome oficial normalizado
+Czech Republic,CZECH REPUBLIC,CZE,alias explícito
+North Macedonia,NORTH MACEDONIA,MKD,alias explícito
+Finland,FINLAND,FIN,nome oficial normalizado
+Slovakia,SLOVAKIA,SVK,alias explícito
+Russian Federation,RUSSIAN FEDERATION,RUS,nome oficial normalizado
+Greece,GREECE,GRC,nome oficial normalizado
+Israel,ISRAEL,ISR,nome oficial normalizado
+Belgium,BELGIUM,BEL,nome oficial normalizado
+Mexico,MEXICO,MEX,nome oficial normalizado
+United Republic of Tanzania,UNITED REPUBLIC OF TANZANIA,TZA,alias explícito
+Hungary,HUNGARY,HUN,nome oficial normalizado
+Argentina,ARGENTINA,ARG,nome oficial normalizado
+Portugal,PORTUGAL,PRT,nome oficial normalizado
+Sri Lanka,SRI LANKA,LKA,nome oficial normalizado
+Latvia,LATVIA,LVA,nome oficial normalizado
+China,CHINA,CHN,nome oficial normalizado
+Singapore,SINGAPORE,SGP,nome oficial normalizado
+Lebanon,LEBANON,LBN,nome oficial normalizado
+Spain,SPAIN,ESP,nome oficial normalizado
+South Africa,SOUTH AFRICA,ZAF,nome oficial normalizado
+Lithuania,LITHUANIA,LTU,nome oficial normalizado
+Viet Nam,VIET NAM,VNM,nome oficial normalizado
+Dominican Republic,DOMINICAN REPUBLIC,DOM,nome oficial normalizado
+Indonesia,INDONESIA,IDN,nome oficial normalizado
+Kosovo,KOSOVO,XKX,nome oficial normalizado
+Morocco,MOROCCO,MAR,nome oficial normalizado
+Taiwan,TAIWAN,TWN,alias explícito
+Georgia,GEORGIA,GEO,nome oficial normalizado
+San Marino,SAN MARINO,SMR,nome oficial normalizado
+Tunisia,TUNISIA,TUN,nome oficial normalizado
+Bangladesh,BANGLADESH,BGD,nome oficial normalizado
+Nigeria,NIGERIA,NGA,nome oficial normalizado
+Liechtenstein,LIECHTENSTEIN,LIE,nome oficial normalizado
+Denmark,DENMARK,DNK,nome oficial normalizado
+Ecuador,ECUADOR,ECU,nome oficial normalizado
+Malaysia,MALAYSIA,MYS,nome oficial normalizado
+Albania,ALBANIA,ALB,nome oficial normalizado
+Azerbaijan,AZERBAIJAN,AZE,nome oficial normalizado
+Chile,CHILE,CHL,nome oficial normalizado
+Ghana,GHANA,GHA,nome oficial normalizado
+Peru,PERU,PER,nome oficial normalizado
+Bolivia,BOLIVIA,BOL,nome oficial normalizado
+Egypt,EGYPT,EGY,alias explícito
+Luxembourg,LUXEMBOURG,LUX,nome oficial normalizado
+Montenegro,MONTENEGRO,MNE,nome oficial normalizado
+Cyprus,CYPRUS,CYP,nome oficial normalizado
+Paraguay,PARAGUAY,PRY,nome oficial normalizado
+Kazakhstan,KAZAKHSTAN,KAZ,nome oficial normalizado
+Slovenia,SLOVENIA,SVN,nome oficial normalizado
+Jordan,JORDAN,JOR,nome oficial normalizado
+Venezuela,VENEZUELA,VEN,alias explícito
+Costa Rica,COSTA RICA,CRI,nome oficial normalizado
+Jamaica,JAMAICA,JAM,nome oficial normalizado
+Thailand,THAILAND,THA,nome oficial normalizado
+Nicaragua,NICARAGUA,NIC,nome oficial normalizado
+Myanmar,MYANMAR,MMR,nome oficial normalizado
+Republic of Korea,REPUBLIC OF KOREA,KOR,alias explícito
+Rwanda,RWANDA,RWA,nome oficial normalizado
+Bosnia and Herzegovina,BOSNIA AND HERZEGOVINA,BIH,nome oficial normalizado
+Benin,BENIN,BEN,nome oficial normalizado
+El Salvador,EL SALVADOR,SLV,nome oficial normalizado
+Zimbabwe,ZIMBABWE,ZWE,nome oficial normalizado
+Afghanistan,AFGHANISTAN,AFG,nome oficial normalizado
+Estonia,ESTONIA,EST,nome oficial normalizado
+Malta,MALTA,MLT,nome oficial normalizado
+Uruguay,URUGUAY,URY,nome oficial normalizado
+Belarus,BELARUS,BLR,nome oficial normalizado
+Colombia,COLOMBIA,COL,nome oficial normalizado
+Republic of Moldova,REPUBLIC OF MOLDOVA,MDA,alias explícito
+Isle of Man,ISLE OF MAN,IMN,nome oficial normalizado
+Nomadic,NOMADIC,,sem país fixo
+New Zealand,NEW ZEALAND,NZL,nome oficial normalizado
+Palestine,PALESTINE,PSE,alias explícito
+Armenia,ARMENIA,ARM,nome oficial normalizado
+United Arab Emirates,UNITED ARAB EMIRATES,ARE,nome oficial normalizado
+Maldives,MALDIVES,MDV,nome oficial normalizado
+Ethiopia,ETHIOPIA,ETH,nome oficial normalizado
+Fiji,FIJI,FJI,nome oficial normalizado
+Guatemala,GUATEMALA,GTM,nome oficial normalizado
+Uganda,UGANDA,UGA,nome oficial normalizado
+Turkmenistan,TURKMENISTAN,TKM,nome oficial normalizado
+Mauritius,MAURITIUS,MUS,nome oficial normalizado
+Kenya,KENYA,KEN,nome oficial normalizado
+Cuba,CUBA,CUB,nome oficial normalizado
+Gabon,GABON,GAB,nome oficial normalizado
+Bahamas,BAHAMAS,BHS,alias explícito
+South Korea,SOUTH KOREA,KOR,alias explícito
+Iceland,ICELAND,ISL,nome oficial normalizado
+Honduras,HONDURAS,HND,nome oficial normalizado
+Hong Kong,HONG KONG,HKG,alias explícito
+Lao People's Democratic Republic,LAO PEOPLE'S DEMOCRATIC REPUBLIC,LAO,alias explícito
+Mongolia,MONGOLIA,MNG,nome oficial normalizado
+Cambodia,CAMBODIA,KHM,nome oficial normalizado
+Madagascar,MADAGASCAR,MDG,nome oficial normalizado
+Angola,ANGOLA,AGO,nome oficial normalizado
+Democratic Republic of the Congo,DEMOCRATIC REPUBLIC OF THE CONGO,COD,alias explícito
+Syrian Arab Republic,SYRIAN ARAB REPUBLIC,SYR,nome oficial normalizado
+Iraq,IRAQ,IRQ,nome oficial normalizado
+Namibia,NAMIBIA,NAM,nome oficial normalizado
+Senegal,SENEGAL,SEN,nome oficial normalizado
+Kyrgyzstan,KYRGYZSTAN,KGZ,alias explícito
+Zambia,ZAMBIA,ZMB,nome oficial normalizado
+Swaziland,SWAZILAND,SWZ,alias explícito
+Côte d'Ivoire,COTE D'IVOIRE,CIV,nome oficial normalizado
+Kuwait,KUWAIT,KWT,nome oficial normalizado
+Tajikistan,TAJIKISTAN,TJK,nome oficial normalizado
+Burundi,BURUNDI,BDI,nome oficial normalizado
+Trinidad and Tobago,TRINIDAD AND TOBAGO,TTO,nome oficial normalizado
+Mauritania,MAURITANIA,MRT,nome oficial normalizado
+Sierra Leone,SIERRA LEONE,SLE,nome oficial normalizado
+Panama,PANAMA,PAN,nome oficial normalizado
+Somalia,SOMALIA,SOM,alias explícito
+North Korea,NORTH KOREA,PRK,alias explícito
+Dominica,DOMINICA,DMA,nome oficial normalizado
+Guyana,GUYANA,GUY,nome oficial normalizado
+Togo,TOGO,TGO,nome oficial normalizado
+Oman,OMAN,OMN,nome oficial normalizado
+Barbados,BARBADOS,BRB,nome oficial normalizado
+Andorra,ANDORRA,AND,nome oficial normalizado
+Democratic People's Republic of Korea,DEMOCRATIC PEOPLE'S REPUBLIC OF KOREA,PRK,alias explícito
+Qatar,QATAR,QAT,nome oficial normalizado
+Sudan,SUDAN,SDN,nome oficial normalizado
+Cameroon,CAMEROON,CMR,nome oficial normalizado
+Papua New Guinea,PAPUA NEW GUINEA,PNG,nome oficial normalizado
+Bahrain,BAHRAIN,BHR,nome oficial normalizado
+Yemen,YEMEN,YEM,alias explícito
+Malawi,MALAWI,MWI,nome oficial normalizado
+Burkina Faso,BURKINA FASO,BFA,nome oficial normalizado
+"Congo, Republic of the...","CONGO, REPUBLIC OF THE...",COG,alias explícito
+Botswana,BOTSWANA,BWA,nome oficial normalizado
+Guinea-Bissau,GUINEA-BISSAU,GNB,nome oficial normalizado
+Mozambique,MOZAMBIQUE,MOZ,nome oficial normalizado
+Central African Republic,CENTRAL AFRICAN REPUBLIC,CAF,nome oficial normalizado
+Equatorial Guinea,EQUATORIAL GUINEA,GNQ,nome oficial normalizado
+Suriname,SURINAME,SUR,nome oficial normalizado
+Belize,BELIZE,BLZ,nome oficial normalizado
+Libyan Arab Jamahiriya,LIBYAN ARAB JAMAHIRIYA,LBY,alias explícito
+Cape Verde,CAPE VERDE,CPV,alias explícito
+Brunei Darussalam,BRUNEI DARUSSALAM,BRN,nome oficial normalizado
+Bhutan,BHUTAN,BTN,nome oficial normalizado
+Guinea,GUINEA,GIN,nome oficial normalizado
+Niger,NIGER,NER,nome oficial normalizado
+Antigua and Barbuda,ANTIGUA AND BARBUDA,ATG,nome oficial normalizado
+Mali,MALI,MLI,nome oficial normalizado
+Samoa,SAMOA,WSM,nome oficial normalizado
+Lesotho,LESOTHO,LSO,nome oficial normalizado
+Saint Kitts and Nevis,SAINT KITTS AND NEVIS,KNA,alias explícito
+Monaco,MONACO,MCO,nome oficial normalizado
+"Micronesia, Federated States of...","MICRONESIA, FEDERATED STATES OF...",FSM,alias explícito
+Haiti,HAITI,HTI,nome oficial normalizado
+,,,país não informado
+Nauru,NAURU,NRU,alias explícito
+Liberia,LIBERIA,LBR,nome oficial normalizado
+Chad,CHAD,TCD,nome oficial normalizado
+Djibouti,DJIBOUTI,DJI,nome oficial normalizado
+Solomon Islands,SOLOMON ISLANDS,SLB,nome oficial normalizado
+Saint Lucia,SAINT LUCIA,LCA,alias explícito
+Timor-Leste,TIMOR-LESTE,TLS,nome oficial normalizado
+Moldova,MOLDOVA,MDA,nome oficial normalizado
+Gambia,GAMBIA,GMB,alias explícito
+Palau,PALAU,PLW,nome oficial normalizado
