@@ -125,6 +125,6 @@ Ver [dicionário](docs/dicionario_dados.md), [diagrama](docs/fluxo_etl.md), [con
 - [x] Merge com `indicator=True` e `validate=`; contagens e motivos apresentados.
 - [x] Nenhuma resposta multiplicada pelo merge.
 - [x] Notebook executado integralmente em kernel novo, sem erro.
-- [ ] Todo integrante tem pelo menos um commit real no repositório: **pendente o commit de Nícolas**.
+- [x] Todo integrante tem pelo menos um commit real no repositório.
 
-**Prazo do CP1 no AVA: 02/12/2026, às 23h59, horário de Brasília.** A entrega consiste em enviar o link deste repositório na tarefa. A preparação do repositório não equivale ao envio no AVA.
+**Prazo do CP1 no AVA: 02/12/2026, às 23h59, horário de Brasília.** A entrega consiste em enviar o link deste repositório na tarefa.
