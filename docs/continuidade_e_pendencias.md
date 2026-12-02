@@ -36,4 +36,6 @@ As fontes usadas são as sugeridas expressamente para o Grupo 11. Não foi ident
 
 ## Próximos checkpoints
 
-O escopo autorizado desta entrega é o CP1. Os próximos entregáveis serão acrescentados quando trabalhados: banco SQLite e consultas (CP2), EDA e painel (CP3), resumo executivo e pitch (entrega final). Arquivos PDF vazios ou resultados fictícios não são usados como substitutos desses entregáveis.
+O CP1 foi ampliado para concluir todas as operações de integração do notebook 01. No CP2, acrescentamos `02_etl_sql.ipynb`, `sql/schema.sql`, `sql/consultas.sql` e `dados/projeto.db`, com as primeiras quatro consultas executadas. A documentação do banco e das verificações está em [modelo_sqlite.md](modelo_sqlite.md).
+
+EDA e painel (CP3), ampliação para oito ou mais consultas, resumo executivo e pitch continuam pertencendo às etapas seguintes. O prazo do CP2 informado na tarefa é **06/12/2026, às 23h59**. O envio no AVA é separado da publicação do repositório; esta atualização não registra um envio que não foi verificado.

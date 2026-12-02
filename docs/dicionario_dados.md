@@ -52,5 +52,21 @@ Arquivo: `dados/tratados/survey_integrado_2024_2025.csv.gz`. Uma linha por respo
 | `respondentes_sem_correspondencia.csv` | Identificadores e motivos dos casos `left_only`. |
 | `respondentes_com_chave_sem_pib.csv` | Respostas `both` cujo indicador econômico não foi publicado. |
 | `resumo_validacao.json` | Números finais da execução integral. |
+| `auditoria_juncoes.csv` | Conferência de todas as operações de integração: dois joins de linguagens, concatenações, join com schemas, merges left/inner e auditoria outer de chaves. |
+
+## Modelo SQLite acrescentado no CP2
+
+As tabelas relacionais, seus tipos e suas chaves estão descritos em [modelo_sqlite.md](modelo_sqlite.md) e definidos em [sql/schema.sql](../sql/schema.sql). A carga do banco usa os arquivos tratados e preserva as 112.160 respostas.
+
+| Local | Conteúdo |
+|---|---|
+| `dados/projeto.db` | Banco SQLite com cinco tabelas e a view `vw_survey_integrado`. |
+| `dados/tratados/modelo_sql/` | CSVs de `dim_edicao`, `dim_pais`, `pib_pais_ano`, `fato_resposta` (gzip) e `dicionario_campos`, usados na carga. |
+| `dados/tratados/consultas_sql/q1.csv` a `q4.csv` | Resultados completos das quatro primeiras consultas. |
+| `dados/tratados/consultas_sql/auditoria_carga.csv` | Linhas dos DataFrames e do SQLite, conferidas tabela por tabela. |
+| `dados/tratados/consultas_sql/tipos_e_chaves.csv` | Tipos, campos obrigatórios e chaves primárias lidos do próprio banco. |
+| `dados/tratados/consultas_sql/resumo_cp2.json` | Contagens das tabelas, tamanho do banco e resultados das verificações SQL × Pandas. |
+
+Os nomes das colunas da tabela fato foram adaptados para SQL no notebook 02, por exemplo `ResponseId → response_id`, `ConvertedCompYearly_limpo → salario_anual_usd_limpo`, `Country → pais_declarado` e `_merge → status_merge_cp1`. As demais correspondências estão no dicionário `renomear` do notebook. Os tipos concretos de todas as colunas estão no inventário `tipos_e_chaves.csv`.
 
 Os schemas originais estão em `dados/brutos/schema_2024.csv` e `schema_2025.csv`. Os campos derivados pelo publicador nem sempre são descritos nesses arquivos. O significado da remuneração convertida também está na documentação da pesquisa. Não há data individual de resposta no recorte; não se cria uma data fictícia para satisfazer a junção.

@@ -1,0 +1,10 @@
+nome,operacao,validacao,granularidade,linhas_esquerda,linhas_direita,linhas_depois,sem_par_esquerda,sem_par_direita
+linguagens_2024,join left por índice,one_to_one,respondente da edição; índice preservado,64816,64816,64816,0.0,0.0
+linguagens_2025,join left por índice,one_to_one,respondente da edição; índice preservado,47344,47344,47344,0.0,0.0
+edicoes_2024_2025,concat,soma das linhas e chave ano+ResponseId única,respondente/edição,64816,47344,112160,,
+schemas_das_edicoes,concat,soma das linhas e chave ano+campo única,campo/edição,87,139,226,,
+inventario_com_schemas,join left por índice,one_to_one,campo/edição,286,226,286,91.0,31.0
+pib_com_metadados_paises,merge left,many_to_one,economia/ano para economia,434,217,434,0.0,
+respondentes_com_pib,merge left,many_to_one,respondente/edição para país/ano,112160,434,112160,18251.0,
+recorte_chaves_encontradas,merge inner,many_to_one,respondente/edição para país/ano,112160,434,93909,18251.0,
+auditoria_chaves_distintas,merge outer,one_to_one,"país/ano, não pessoas",355,434,436,2.0,81.0

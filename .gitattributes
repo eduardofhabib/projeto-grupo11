@@ -5,4 +5,5 @@
 *.ipynb text eol=lf
 *.csv text eol=lf
 *.gz binary
+*.db binary
 dados/brutos/** -text -whitespace

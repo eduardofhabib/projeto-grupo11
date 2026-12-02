@@ -32,4 +32,20 @@ flowchart TD
 
 **Transform:** a limpeza de 2025 reproduz o trabalho anterior; 2024 recebe regras compatíveis. A concatenação mantém o ano na chave do respondente. O país declarado é ligado ao código econômico por correspondência normalizada e aliases explícitos; não há fuzzy matching.
 
-**Load do CP1:** bases tratadas e auditorias são gravadas em `dados/tratados/`. SQLite pertence ao CP2. Nenhum resultado econômico ou salarial é inventado para preencher lacunas.
+**Load do CP1:** bases tratadas e auditorias são gravadas em `dados/tratados/`. Nenhum resultado econômico ou salarial é inventado para preencher lacunas.
+
+## Continuação no CP2
+
+```mermaid
+flowchart LR
+    A[CSVs tratados e schemas] --> B[Preparar cinco tabelas relacionais]
+    B --> C[CREATE TABLE com tipos e chaves]
+    C --> D[sqlite3 e df.to_sql]
+    D --> E[SQLite temporário]
+    E --> F[Quatro consultas comentadas]
+    F --> G[Integridade, chaves e SQL x Pandas]
+    G --> H[dados/projeto.db]
+    G --> I[CSVs de resultados e auditorias]
+```
+
+O notebook 02 lê os dados do 01 em kernel independente. A carga recria o banco em um arquivo temporário, valida as contagens, as chaves e a equivalência com o CP1, e publica o banco final após as consultas. O esquema relacional está em [modelo_sqlite.md](modelo_sqlite.md).

@@ -1,0 +1,34 @@
+{
+  "banco": "dados/projeto.db",
+  "tamanho_bytes": 42962944,
+  "tabelas": {
+    "dim_edicao": 2,
+    "dim_pais": 218,
+    "pib_pais_ano": 434,
+    "fato_resposta": 112160,
+    "dicionario_campos": 286
+  },
+  "view": "vw_survey_integrado",
+  "consultas_executadas": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "join_entre_3_tabelas": "Q2",
+  "consulta_qualidade": "Q3",
+  "duplicidades": 0,
+  "paises_orfaos": 0,
+  "edicoes_orfas": 0,
+  "divergencias_merge": 0,
+  "sem_observacao_pib": 18251,
+  "chave_encontrada_pib_ausente": 395,
+  "integrity_check": "ok",
+  "foreign_key_check": "ok",
+  "comparacao_sql_pandas": "ok",
+  "hash_entradas": {
+    "survey_integrado_2024_2025.csv.gz": "62e1dd2bd14e8c588913df2cee84ceb98db8e7695448c018fa695d00a32dacec",
+    "pib_ppc_pais_ano.csv": "c4e5b137a4e3d7b79c5828618cef72e1c39809cab170add29712d1ef9edd9ac9",
+    "campos_e_schemas.csv": "746413a1fadd1ea3ef7f3d378bdeb9514378ec72c60ee0f70ac392dc5f6f6159"
+  }
+}

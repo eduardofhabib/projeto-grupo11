@@ -1,0 +1,6 @@
+tabela,linhas_csv,linhas_sqlite,contagem_confere
+dim_edicao,2,2,True
+dim_pais,218,218,True
+pib_pais_ano,434,434,True
+fato_resposta,112160,112160,True
+dicionario_campos,286,286,True

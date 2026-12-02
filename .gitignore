@@ -5,3 +5,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.part
+*.db-journal
+*.db-wal
+*.db-shm

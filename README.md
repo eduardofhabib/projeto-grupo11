@@ -1,6 +1,6 @@
 # Grupo 11 — Mercado de trabalho em TI
 
-**CP1: fontes de dados e primeiro merge validado · Data Science · Engenharia de Software · UniEVANGÉLICA**
+**CP2: Banco SQLite e primeiras consultas · Data Science · Engenharia de Software · UniEVANGÉLICA**
 
 **Tema:** salários, tecnologias e contexto econômico dos países no Stack Overflow Developer Survey.
 
@@ -18,6 +18,35 @@ A fonte principal é a **edição de 2025**, a mesma do relatório `Relatorio_Gr
 Os números são verificações da continuidade, não uma nova análise exploratória. O notebook completo de extração e integração está em [notebooks/01_extracao_integracao.ipynb](notebooks/01_extracao_integracao.ipynb).
 
 O [PDF do CP1: fontes aprovadas e primeiro merge validado](docs/CP1%20-%20fontes%20aprovadas%20e%20primeiro%20merge%20validado.pdf) apresenta nosso projeto, as fontes, os resultados da integração e a checklist desta entrega.
+
+## CP2 — Nosso banco e as primeiras consultas
+
+Nesta etapa, continuamos a integração do CP1 e carregamos os dados tratados no SQLite. O [notebook 01](notebooks/01_extracao_integracao.ipynb) está concluído, com as nove operações de integração registradas e explicadas. O [notebook 02](notebooks/02_etl_sql.ipynb) contém a carga e nossas **quatro primeiras consultas SQL**, todas comentadas e executadas.
+
+- [Banco SQLite: dados/projeto.db](dados/projeto.db) — **42,96 MB**, incluído no repositório, abaixo do limite de 100 MB.
+- [Consultas comentadas: sql/consultas.sql](sql/consultas.sql) — Q1 a Q4; a Q2 faz JOIN entre três tabelas e a Q3 verifica a qualidade dos dados.
+- [Tipos, chaves e view: sql/schema.sql](sql/schema.sql).
+- [Modelo do banco e nossas conferências](docs/modelo_sqlite.md).
+- [Resultados completos e auditorias das consultas](dados/tratados/consultas_sql/).
+
+| Tabela | Linhas | O que guardamos |
+|---|---:|---|
+| `dim_edicao` | 2 | Edições de 2024 e 2025 e suas fontes |
+| `dim_pais` | 218 | Economias identificadas, incluindo Taiwan declarado na pesquisa |
+| `pib_pais_ano` | 434 | Observações econômicas por país/ano, com ausentes preservados |
+| `fato_resposta` | 112.160 | Respostas limpas, com chave ano + respondente |
+| `dicionario_campos` | 286 | Colunas originais e perguntas encontradas nos schemas |
+
+A view `vw_survey_integrado` recompõe a integração. Conferimos suas **112.160 respostas** contra o CP1 e comparamos a Q1 com o agrupamento em Pandas. Encontramos **zero duplicidades, zero chaves órfãs e zero divergências de integração**. As 18.251 respostas sem observação econômica e as 395 com chave encontrada, mas sem valor de PIB, continuam preservadas.
+
+| Consulta | O que respondemos nesta primeira versão |
+|---|---|
+| Q1 | Quantas respostas e salários observados temos em cada edição? |
+| Q2 | Como consultar respostas, país e contexto econômico com JOIN entre três tabelas? |
+| Q3 | A carga introduziu duplicidades, chaves órfãs ou diferenças em relação ao merge do CP1? |
+| Q4 | Quantas respostas do Brasil temos por modalidade de trabalho e ano, e quantas informaram salário válido? |
+
+O banco é reconstruído em um arquivo temporário novo e só substitui o arquivo entregue após passar nas verificações. A repetição da carga não duplica as respostas. SQLite não exige instalação de servidor; usamos o módulo `sqlite3` do Python e `df.to_sql` com nomes e tipos definidos.
 
 ## Fontes e coleta
 
@@ -69,7 +98,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/executar_notebook.py
 ```
 
-O script abre um kernel novo, limpa as saídas anteriores, executa todas as **11 células de código** e grava o notebook executado. Erros interrompem a execução. Para trabalhar pela interface, abra o notebook no VS Code/Jupyter, selecione o Python de `.venv` e use **Restart Kernel and Run All**.
+O script executa o **notebook 01 (12 células de código)** e depois o **notebook 02 (11 células de código)**, cada um em um kernel novo. Limpa as saídas anteriores, interrompe em caso de erro e salva os notebooks executados. A execução também reconstrói `dados/projeto.db`. Para trabalhar pela interface, abra os dois no VS Code/Jupyter, selecione o Python de `.venv` e use **Restart Kernel and Run All**, primeiro no 01 e depois no 02.
+
+Para executar apenas o notebook 02 usando os CSVs tratados já incluídos no repositório:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/executar_notebook.py 02_etl_sql.ipynb
+```
 
 Em Linux/macOS, substitua `.\.venv\Scripts\python.exe` por `.venv/bin/python`.
 
@@ -89,22 +124,27 @@ projeto-grupo11/
 ├── requirements.txt
 ├── dados/
 │   ├── brutos/                 # originais gzip, schemas, JSONs e manifesto
-│   └── tratados/               # bases limpas, integração e auditorias
+│   ├── tratados/               # bases limpas, modelo SQL, resultados e auditorias
+│   └── projeto.db              # banco SQLite do CP2
 ├── notebooks/
-│   └── 01_extracao_integracao.ipynb
-├── sql/                       # reservado ao CP2
+│   ├── 01_extracao_integracao.ipynb
+│   └── 02_etl_sql.ipynb
+├── sql/
+│   ├── schema.sql              # tipos, chaves, índice e view
+│   └── consultas.sql           # primeiras quatro consultas comentadas
 ├── figuras/                   # reservado aos gráficos dos próximos checkpoints
 ├── scripts/
 │   ├── coletar_dados.py
 │   └── executar_notebook.py
 └── docs/
     ├── dicionario_dados.md
+    ├── modelo_sqlite.md
     ├── fluxo_etl.md
     ├── continuidade_e_pendencias.md
     └── licencas_e_atribuicao.md
 ```
 
-`dados/projeto.db`, `02_etl_sql.ipynb`, `03_eda_visualizacao.ipynb`, consultas, gráficos, resumo executivo e pitch serão acrescentados nas etapas seguintes. O CP1 pede a versão parcial do notebook 01; esses entregáveis finais não são apresentados como concluídos.
+O notebook 01 está concluído e o notebook 02 atende à versão parcial do CP2. A ampliação para oito ou mais consultas, `03_eda_visualizacao.ipynb`, gráficos, resumo executivo e pitch ficam para as próximas etapas. Os resultados atuais são conferências da carga e primeiros recortes, sem antecipar as interpretações da EDA.
 
 ## Decisões e limitações
 
@@ -130,3 +170,17 @@ Ver [dicionário](docs/dicionario_dados.md), [diagrama](docs/fluxo_etl.md), [con
 - [x] Todo integrante tem pelo menos um commit real no repositório.
 
 **Prazo do CP1 no AVA: 02/12/2026, às 23h59, horário de Brasília.** A entrega consiste em enviar o link deste repositório na tarefa.
+
+## Checklist do CP2
+
+- [x] Notebook 01 concluído, com `inner`, `left`, `concat` e `join` validados e explicados.
+- [x] Notebook 02 com carga `sqlite3` + `df.to_sql`, nomes e tipos definidos.
+- [x] Quatro consultas SQL comentadas e executadas.
+- [x] JOIN entre três tabelas na Q2 e consulta de qualidade na Q3.
+- [x] Consultas preservadas em `sql/consultas.sql`.
+- [x] Banco `dados/projeto.db` incluído, com tamanho abaixo de 100 MB.
+- [x] Os dois notebooks executados integralmente em kernels novos, sem erro.
+- [x] Dados tratados, tabelas do modelo e saídas das consultas salvos em `dados/tratados/`.
+- [x] Contagens da carga e resultado SQL conferidos contra Pandas.
+
+**Prazo do CP2 no AVA: 06/12/2026, às 23h59, horário de Brasília.** O entregável é o link deste repositório atualizado: **https://github.com/eduardofhabib/projeto-grupo11**. O envio no AVA é uma etapa separada da publicação do código.
