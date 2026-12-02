@@ -17,6 +17,8 @@ A fonte principal é a **edição de 2025**, a mesma do relatório `Relatorio_Gr
 
 Os números são verificações da continuidade, não uma nova análise exploratória. O notebook completo de extração e integração está em [notebooks/01_extracao_integracao.ipynb](notebooks/01_extracao_integracao.ipynb).
 
+O [PDF do CP1: fontes aprovadas e primeiro merge validado](docs/CP1%20-%20fontes%20aprovadas%20e%20primeiro%20merge%20validado.pdf) apresenta nosso projeto, as fontes, os resultados da integração e a checklist desta entrega.
+
 ## Fontes e coleta
 
 Todas as fontes foram coletadas em **01/12/2026**, no fuso `America/Sao_Paulo`. O ano da coleta difere do ano observado: usamos as edições 2024 e 2025. O [manifesto](dados/brutos/manifesto_fontes.json) contém os horários, as URLs exatas, os tamanhos e os hashes SHA-256. Os arquivos do Stack Overflow estão fixados ao commit `9dd5c163b7ec09ce5503f711c37a99dbd80ff3c7` do repositório oficial.

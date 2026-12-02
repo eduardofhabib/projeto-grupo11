@@ -19,15 +19,15 @@ Os documentos do AVA exigem autenticação. Suas cópias de trabalho não são p
 - Os rótulos especiais de anos de experiência em 2024 foram convertidos antes da aplicação dos limites. O ano foi acrescentado à chave para não confundir identificadores de pessoas de edições diferentes.
 - A equivalência exata de todas as perguntas entre edições não é presumida. A EDA futura deve conferir redação, universo de respondentes e respostas possíveis nos schemas/questionários.
 
-## Pendências que dependem dos integrantes
+## Registros e pontos de entrega
 
-- **Commit de Nícolas:** o enunciado exige contribuição real de cada integrante no histórico. Não se cria um commit com identidade de outra pessoa para simular participação. Nícolas deve revisar um aspecto do trabalho e realizar um commit próprio, por exemplo documentando sua conferência de país/ano e dos motivos de ausência.
+- **Registros de commits:** o histórico contém commits de Eduardo (`eduardofhabib`) e de Nícolas (`nicollinoxx`). O commit de Nícolas é [93a132c](https://github.com/eduardofhabib/projeto-grupo11/commit/93a132cbb01a9f7ab6e9cbe172b78d4f1ab95e94), sem alterações de arquivos. O item da checklist sobre a presença de pelo menos um commit por integrante foi atualizado no README.
 - **Composição do grupo:** esta entrega lista os dois nomes e RAs solicitados. O relatório anterior identificava quatro integrantes, e o enunciado determina que mudanças de grupo sejam autorizadas pelo professor. É necessário confirmar a regularização da composição para dois integrantes; o repositório não declara uma autorização não registrada.
 - **Envio no AVA:** a tarefa recebe o link do GitHub. A existência do repositório não significa que o envio no AVA foi realizado.
 
 As fontes usadas são as sugeridas expressamente para o Grupo 11. Não foi identificada nem criada evidência de uma aprovação individual do professor. Não foi enviada mensagem ao professor ou a outro integrante.
 
-## Como fazer uma contribuição verificável
+## Como registrar novas contribuições
 
 1. Abra o repositório com a própria conta do GitHub.
 2. Confira um resultado com a fonte e registre sua verificação em um arquivo, por exemplo `docs/revisao_nicolas.md`, indicando o que foi realmente conferido.
