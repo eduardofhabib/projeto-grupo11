@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "ambiente": {
+    "python": "3.10.6",
+    "sistema": "Windows",
+    "sqlite": "3.37.2",
+    "pandas": "2.3.3",
+    "nbformat": "5.10.4"
+  },
+  "notebooks": {
+    "01_extracao_integracao.ipynb": {
+      "celulas_executadas": 12,
+      "erros": 0
+    },
+    "02_etl_sql.ipynb": {
+      "celulas_executadas": 11,
+      "erros": 0
+    }
+  },
+  "operacoes_integracao_auditadas": 9,
+  "tabelas": {
+    "dim_edicao": 2,
+    "dim_pais": 218,
+    "pib_pais_ano": 434,
+    "fato_resposta": 112160,
+    "dicionario_campos": 286
+  },
+  "consultas": {
+    "Q1": {
+      "linhas_resultado": 2,
+      "confere_com_csv": true
+    },
+    "Q2": {
+      "linhas_resultado": 78,
+      "confere_com_csv": true
+    },
+    "Q3": {
+      "linhas_resultado": 2,
+      "confere_com_csv": true
+    },
+    "Q4": {
+      "linhas_resultado": 9,
+      "confere_com_csv": true
+    }
+  },
+  "integrity_check": "ok",
+  "foreign_key_check": "ok",
+  "tamanho_banco_bytes": 42962944,
+  "normalizacao_sha256": "Textos em UTF-8 com quebras LF; arquivos .db e .gz em bytes originais.",
+  "sha256_arquivos_verificados": {
+    "sql/consultas.sql": "6b3ac911705f593f9020ced06623ec71a75129b148036a781b4015bd8d7b8bd3",
+    "sql/schema.sql": "0c482128bc87be9dd1e862fde66fdfb98b33fac4da23b898286aa54fe69e186e",
+    "notebooks/01_extracao_integracao.ipynb": "81f5a4f063376cf5a9e15d24b90cf2904a6e2ef264dc114b23ebac6dff328717",
+    "notebooks/02_etl_sql.ipynb": "d0b7a57428aed8b45276843f27144e4a4b8a1dd45630efbd37ed6aaa909456db",
+    "dados/tratados/survey_integrado_2024_2025.csv.gz": "62e1dd2bd14e8c588913df2cee84ceb98db8e7695448c018fa695d00a32dacec",
+    "dados/tratados/pib_ppc_pais_ano.csv": "fd3154cecf94d49b523949661173bc1361942413a153dc276a618d0e4367badf",
+    "dados/tratados/campos_e_schemas.csv": "b32049e406578a105f6137dbcbe6bc38f298aaea3276f973bcd502c38b03f26f",
+    "dados/tratados/auditoria_juncoes.csv": "fb5c1366d15a9f659db2573e8b85fce0ed8c26e99129b2d058a55e2af7bf0f24",
+    "dados/projeto.db": "96326212dd2dc8b87fa3967a76c4e89fcfd72d2adb5768943cdf6a2c80442b35",
+    "dados/tratados/modelo_sql/dim_edicao.csv": "241eefb28115d25a52952a84881e7478e06eb28ec8643dc13c85f841ee3cd0ae",
+    "dados/tratados/modelo_sql/dim_pais.csv": "ece7434143f5baa06caa6e43c990d58a383b7e293aa0a3cb68f43bb42560cf3d",
+    "dados/tratados/modelo_sql/pib_pais_ano.csv": "64caff4edfb72a2c0b276a39af10de26f3c45832463cf57131b54586f698d364",
+    "dados/tratados/modelo_sql/fato_resposta.csv.gz": "16f30b6e388036ce363f1631dc309f51974ad47feacf7db1160093256469b75b",
+    "dados/tratados/modelo_sql/dicionario_campos.csv": "b32049e406578a105f6137dbcbe6bc38f298aaea3276f973bcd502c38b03f26f",
+    "dados/tratados/consultas_sql/q1.csv": "054b9df00ba52aac5f25ce8c37d771b05089019741532eef8c0965fa9a6941b9",
+    "dados/tratados/consultas_sql/q2.csv": "4c782458c2163caaab18924faa94091b5ad3bcb280a9e918ebf964eb62115e05",
+    "dados/tratados/consultas_sql/q3.csv": "6f6e93c35c6623723a6d31ba362ddf672122021b2cd36135c20c606a1aeee308",
+    "dados/tratados/consultas_sql/q4.csv": "d071f38e06530f276ecc9b74489d2fa9ccdc0daaf8a952cdaf6fb92ec9cfac39",
+    "dados/tratados/consultas_sql/resumo_cp2.json": "4624b41c0bf2d9e071b48baca9533c5e36976260d77b056fcd59a6da730771d1"
+  }
+}

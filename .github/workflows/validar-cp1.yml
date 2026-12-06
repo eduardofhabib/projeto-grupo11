@@ -25,3 +25,5 @@ jobs:
         run: python scripts/coletar_dados.py
       - name: Executar notebooks 01 e 02 em kernels novos
         run: python scripts/executar_notebook.py
+      - name: Conferir arquivos finais do CP2 e resultados SQL
+        run: python scripts/verificar_cp2.py

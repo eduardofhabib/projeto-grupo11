@@ -88,7 +88,7 @@ Também há junção por índice entre o inventário de colunas e os schemas, au
 
 ## Como executar
 
-Ambiente validado: **Python 3.10.11**, com versões das dependências em `requirements.txt`.
+Ambientes validados: **Python 3.10.11** e **Python 3.10.6 no Windows**, com versões das dependências em `requirements.txt`.
 
 No PowerShell, a partir da pasta do projeto:
 
@@ -96,9 +96,12 @@ No PowerShell, a partir da pasta do projeto:
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/executar_notebook.py
+.\.venv\Scripts\python.exe scripts/verificar_cp2.py
 ```
 
 O script executa o **notebook 01 (12 células de código)** e depois o **notebook 02 (11 células de código)**, cada um em um kernel novo. Limpa as saídas anteriores, interrompe em caso de erro e salva os notebooks executados. A execução também reconstrói `dados/projeto.db`. Para trabalhar pela interface, abra os dois no VS Code/Jupyter, selecione o Python de `.venv` e use **Restart Kernel and Run All**, primeiro no 01 e depois no 02.
+
+Depois da execução, `verificar_cp2.py` confere os notebooks salvos, a auditoria das nove operações de integração, as contagens e a integridade do banco entregue. Também executa as quatro consultas diretamente nesse banco e compara seus resultados com os CSVs salvos. O [registro da conferência](dados/tratados/consultas_sql/checklist_cp2.json) inclui os hashes SHA-256 dos arquivos verificados, com quebras de linha LF nos textos, conforme o Git. Essa conferência também roda no GitHub Actions após a execução dos notebooks.
 
 Para executar apenas o notebook 02 usando os CSVs tratados já incluídos no repositório:
 
@@ -135,7 +138,8 @@ projeto-grupo11/
 ├── figuras/                   # reservado aos gráficos dos próximos checkpoints
 ├── scripts/
 │   ├── coletar_dados.py
-│   └── executar_notebook.py
+│   ├── executar_notebook.py
+│   └── verificar_cp2.py
 └── docs/
     ├── dicionario_dados.md
     ├── modelo_sqlite.md
