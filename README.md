@@ -23,6 +23,8 @@ O [PDF do CP1: fontes aprovadas e primeiro merge validado](docs/CP1%20-%20fontes
 
 Nesta etapa, continuamos a integração do CP1 e carregamos os dados tratados no SQLite. O [notebook 01](notebooks/01_extracao_integracao.ipynb) está concluído, com as nove operações de integração registradas e explicadas. O [notebook 02](notebooks/02_etl_sql.ipynb) contém a carga e nossas **quatro primeiras consultas SQL**, todas comentadas e executadas.
 
+O [PDF do CP2: Banco SQLite e primeiras consultas](docs/CP2%20-%20banco%20SQLite%20e%20primeiras%20consultas.pdf) reúne o resumo da entrega, o checklist e o link clicável deste repositório para envio no AVA.
+
 - [Banco SQLite: dados/projeto.db](dados/projeto.db) — **42,96 MB**, incluído no repositório, abaixo do limite de 100 MB.
 - [Consultas comentadas: sql/consultas.sql](sql/consultas.sql) — Q1 a Q4; a Q2 faz JOIN entre três tabelas e a Q3 verifica a qualidade dos dados.
 - [Tipos, chaves e view: sql/schema.sql](sql/schema.sql).
