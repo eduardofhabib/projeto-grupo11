@@ -6,4 +6,5 @@
 *.csv text eol=lf
 *.gz binary
 *.db binary
+*.pdf binary
 dados/brutos/** -text -whitespace
