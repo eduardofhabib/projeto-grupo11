@@ -13,7 +13,7 @@
       "erros": 0
     },
     "02_etl_sql.ipynb": {
-      "celulas_executadas": 11,
+      "celulas_executadas": 15,
       "erros": 0
     }
   },
@@ -41,6 +41,22 @@
     "Q4": {
       "linhas_resultado": 9,
       "confere_com_csv": true
+    },
+    "Q5": {
+      "linhas_resultado": 2,
+      "confere_com_csv": true
+    },
+    "Q6": {
+      "linhas_resultado": 78,
+      "confere_com_csv": true
+    },
+    "Q7": {
+      "linhas_resultado": 72,
+      "confere_com_csv": true
+    },
+    "Q8": {
+      "linhas_resultado": 20,
+      "confere_com_csv": true
     }
   },
   "integrity_check": "ok",
@@ -48,10 +64,10 @@
   "tamanho_banco_bytes": 42962944,
   "normalizacao_sha256": "Textos em UTF-8 com quebras LF; arquivos .db e .gz em bytes originais.",
   "sha256_arquivos_verificados": {
-    "sql/consultas.sql": "6b3ac911705f593f9020ced06623ec71a75129b148036a781b4015bd8d7b8bd3",
+    "sql/consultas.sql": "f9229324884ecbcdd9b195ecc945a045a62e29a5507fb797e33bd397d4a8aa10",
     "sql/schema.sql": "0c482128bc87be9dd1e862fde66fdfb98b33fac4da23b898286aa54fe69e186e",
-    "notebooks/01_extracao_integracao.ipynb": "81f5a4f063376cf5a9e15d24b90cf2904a6e2ef264dc114b23ebac6dff328717",
-    "notebooks/02_etl_sql.ipynb": "d0b7a57428aed8b45276843f27144e4a4b8a1dd45630efbd37ed6aaa909456db",
+    "notebooks/01_extracao_integracao.ipynb": "be98a029bee6a9211a45aee8957441a181a1a108b98731209818775ff3b7cefc",
+    "notebooks/02_etl_sql.ipynb": "a0973f1532fd96d184f054215363dfa272b2b0b315b4c6a07f11a4199067fe29",
     "dados/tratados/survey_integrado_2024_2025.csv.gz": "62e1dd2bd14e8c588913df2cee84ceb98db8e7695448c018fa695d00a32dacec",
     "dados/tratados/pib_ppc_pais_ano.csv": "fd3154cecf94d49b523949661173bc1361942413a153dc276a618d0e4367badf",
     "dados/tratados/campos_e_schemas.csv": "b32049e406578a105f6137dbcbe6bc38f298aaea3276f973bcd502c38b03f26f",
@@ -66,6 +82,10 @@
     "dados/tratados/consultas_sql/q2.csv": "4c782458c2163caaab18924faa94091b5ad3bcb280a9e918ebf964eb62115e05",
     "dados/tratados/consultas_sql/q3.csv": "6f6e93c35c6623723a6d31ba362ddf672122021b2cd36135c20c606a1aeee308",
     "dados/tratados/consultas_sql/q4.csv": "d071f38e06530f276ecc9b74489d2fa9ccdc0daaf8a952cdaf6fb92ec9cfac39",
-    "dados/tratados/consultas_sql/resumo_cp2.json": "4624b41c0bf2d9e071b48baca9533c5e36976260d77b056fcd59a6da730771d1"
+    "dados/tratados/consultas_sql/q5.csv": "44cf626fba5b422e9c00f5e49806236c44f158a115e6bb47f0f0945e2df1cb0c",
+    "dados/tratados/consultas_sql/q6.csv": "ec0c4defb7760c4dca2113c5ec091831c0455035116c21bb10d195c90b8f099a",
+    "dados/tratados/consultas_sql/q7.csv": "aef5cf0b0a08548034dd2f4fa028ddc9a03aad413e43b67330edeff0ca0bdec1",
+    "dados/tratados/consultas_sql/q8.csv": "c5c12a9e8d94f65703e826e63927f4e1ad985d0d99d5770b3048fc5a92da631e",
+    "dados/tratados/consultas_sql/resumo_cp2.json": "acad87cd6bd121ccbab3b99051421d55660268317cb1f86fb1d020b97b4d792e"
   }
 }

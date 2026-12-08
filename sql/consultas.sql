@@ -1,4 +1,4 @@
--- CP2 · Grupo 11 — primeiras quatro consultas, executadas no notebook 02.
+-- CP3 · Grupo 11 — oito consultas, executadas no notebook 02.
 -- Banco: dados/projeto.db. Os salários são USD/ano; PIB PPC é dólar internacional corrente.
 -- As consultas não dividem salário em USD por PIB PPC, pois as unidades são diferentes.
 -- Cada bloco identificado por "consulta: Qn" contém uma consulta SELECT independente.
@@ -91,3 +91,88 @@ FROM fato_resposta
 WHERE country_code = 'BRA'
 GROUP BY survey_year, modalidade_agrupada
 ORDER BY survey_year, respostas DESC, modalidade_agrupada;
+
+-- consulta: Q5
+-- Pergunta: como a mediana salarial observada no Brasil varia entre as edições?
+-- CTE e janelas ordenam salários; AVG dos dois postos centrais calcula também a mediana par.
+-- O ano representa a edição, não o acompanhamento das mesmas pessoas; sem ajuste de inflação.
+WITH ordenados AS (
+    SELECT survey_year, salario_anual_usd_limpo,
+        ROW_NUMBER() OVER (PARTITION BY survey_year ORDER BY salario_anual_usd_limpo, response_id) AS posicao,
+        COUNT(*) OVER (PARTITION BY survey_year) AS n
+    FROM vw_survey_integrado
+    WHERE country_code = 'BRA' AND salario_anual_usd_limpo IS NOT NULL
+)
+SELECT survey_year, MAX(n) AS salarios_validos,
+    AVG(salario_anual_usd_limpo) AS mediana_salario_anual_usd
+FROM ordenados
+WHERE posicao IN ((n + 1) / 2, (n + 2) / 2)
+GROUP BY survey_year
+ORDER BY survey_year;
+
+-- consulta: Q6
+-- Pergunta: quais países têm as maiores médias declaradas em cada edição?
+-- HAVING exige pelo menos 100 salários. RANK preserva empates de média sem arredondamento.
+-- Ranking da amostra, sujeito à composição dos respondentes e aos valores extremos restantes.
+WITH paises AS (
+    SELECT survey_year, country_code, nome_pais, COUNT(*) AS salarios_validos,
+        AVG(salario_anual_usd_limpo) AS media_salario_anual_usd
+    FROM vw_survey_integrado
+    WHERE country_code IS NOT NULL AND salario_anual_usd_limpo IS NOT NULL
+    GROUP BY survey_year, country_code, nome_pais
+    HAVING COUNT(*) >= 100
+)
+SELECT *, RANK() OVER (PARTITION BY survey_year ORDER BY media_salario_anual_usd DESC) AS posicao_media
+FROM paises
+ORDER BY survey_year, posicao_media, country_code;
+
+-- consulta: Q7
+-- Pergunta: quanto mudou a média nominal dos países com ao menos 100 salários NOS DOIS anos?
+-- CTE retém o mesmo conjunto de países; LAG busca a edição anterior de cada país.
+-- Uma variação entre cortes transversais não mede aumento salarial individual nem ganho real.
+WITH anual AS (
+    SELECT survey_year, country_code, AVG(salario_anual_usd_limpo) AS media_salario_anual_usd,
+        COUNT(*) AS salarios_validos
+    FROM vw_survey_integrado
+    WHERE country_code IS NOT NULL AND salario_anual_usd_limpo IS NOT NULL
+    GROUP BY survey_year, country_code
+    HAVING COUNT(*) >= 100
+), comparaveis AS (
+    SELECT country_code FROM anual GROUP BY country_code HAVING COUNT(*) = 2
+), anterior AS (
+    SELECT a.*, LAG(a.media_salario_anual_usd) OVER (
+        PARTITION BY a.country_code ORDER BY a.survey_year) AS media_anterior_usd
+    FROM anual AS a JOIN comparaveis AS c ON c.country_code = a.country_code
+)
+SELECT *, 100.0 * (media_salario_anual_usd / media_anterior_usd - 1) AS variacao_nominal_pct
+FROM anterior
+ORDER BY country_code, survey_year;
+
+-- consulta: Q8
+-- Pergunta: quais linguagens se associam às maiores medianas no Brasil em 2025 (n >= 30)?
+-- CTE recursiva separa respostas múltiplas; TRIM limpa tokens; DISTINCT evita repetição por pessoa.
+-- Um respondente pode pertencer a várias linguagens. As contagens não são somáveis entre grupos.
+-- Associação não equivale a remuneração causada pela linguagem; sem controle de experiência/cargo.
+WITH RECURSIVE tokens(response_id, salario, linguagem, restante) AS (
+    SELECT response_id, salario_anual_usd_limpo, '', linguagens || ';'
+    FROM vw_survey_integrado
+    WHERE country_code = 'BRA' AND survey_year = 2025
+        AND salario_anual_usd_limpo IS NOT NULL AND linguagens IS NOT NULL
+    UNION ALL
+    SELECT response_id, salario, TRIM(SUBSTR(restante, 1, INSTR(restante, ';') - 1)),
+        SUBSTR(restante, INSTR(restante, ';') + 1)
+    FROM tokens WHERE restante <> ''
+), unicos AS (
+    SELECT DISTINCT response_id, salario, linguagem FROM tokens WHERE linguagem <> ''
+), ordenados AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY linguagem ORDER BY salario, response_id) AS posicao,
+        COUNT(*) OVER (PARTITION BY linguagem) AS n
+    FROM unicos
+)
+SELECT linguagem, MAX(n) AS salarios_validos,
+    AVG(salario) AS mediana_salario_anual_usd
+FROM ordenados
+WHERE posicao IN ((n + 1) / 2, (n + 2) / 2)
+GROUP BY linguagem
+HAVING MAX(n) >= 30
+ORDER BY mediana_salario_anual_usd DESC, linguagem;

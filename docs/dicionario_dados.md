@@ -62,7 +62,7 @@ As tabelas relacionais, seus tipos e suas chaves estão descritos em [modelo_sql
 |---|---|
 | `dados/projeto.db` | Banco SQLite com cinco tabelas e a view `vw_survey_integrado`. |
 | `dados/tratados/modelo_sql/` | CSVs de `dim_edicao`, `dim_pais`, `pib_pais_ano`, `fato_resposta` (gzip) e `dicionario_campos`, usados na carga. |
-| `dados/tratados/consultas_sql/q1.csv` a `q4.csv` | Resultados completos das quatro primeiras consultas. |
+| `dados/tratados/consultas_sql/q1.csv` a `q8.csv` | Resultados completos das oito consultas, concluídas no CP3. |
 | `dados/tratados/consultas_sql/auditoria_carga.csv` | Linhas dos DataFrames e do SQLite, conferidas tabela por tabela. |
 | `dados/tratados/consultas_sql/tipos_e_chaves.csv` | Tipos, campos obrigatórios e chaves primárias lidos do próprio banco. |
 | `dados/tratados/consultas_sql/resumo_cp2.json` | Contagens das tabelas, tamanho do banco e resultados das verificações SQL × Pandas. |
@@ -70,3 +70,28 @@ As tabelas relacionais, seus tipos e suas chaves estão descritos em [modelo_sql
 Os nomes das colunas da tabela fato foram adaptados para SQL no notebook 02, por exemplo `ResponseId → response_id`, `ConvertedCompYearly_limpo → salario_anual_usd_limpo`, `Country → pais_declarado` e `_merge → status_merge_cp1`. As demais correspondências estão no dicionário `renomear` do notebook. Os tipos concretos de todas as colunas estão no inventário `tipos_e_chaves.csv`.
 
 Os schemas originais estão em `dados/brutos/schema_2024.csv` e `schema_2025.csv`. Os campos derivados pelo publicador nem sempre são descritos nesses arquivos. O significado da remuneração convertida também está na documentação da pesquisa. Não há data individual de resposta no recorte; não se cria uma data fictícia para satisfazer a junção.
+
+## Variáveis e resultados da EDA — CP3 parcial
+
+O notebook 03 lê `vw_survey_integrado` em modo somente leitura e deriva os recortes abaixo, sem alterar o banco.
+
+| Campo / arquivo | Tipo, unidade e regra |
+|---|---|
+| `modalidade` | Categoria para Brasil/2025: `Remote` → Remoto, prefixo `Hybrid` → Híbrido, `In-person` → Presencial; demais e ausentes → Outras/não informado. |
+| `modalidade_comparavel` | Mesma regra aplicada às duas edições, apenas para a tabela dinâmica; equivalência textual não garante a mesma composição ou frequência presencial. |
+| `linguagem` | Texto separado de `linguagens` por `;`, com espaços retirados; uma linha por pessoa/linguagem após remover repetições. Os grupos se sobrepõem. |
+| `n` / `salarios_validos` | Contagem de salários observados e limpos no grupo; não é o total de respondentes quando há ausências. |
+| `mediana` / `media` | Salário anual em USD correntes, sem imputação e sem ajuste por inflação/câmbio. |
+| `pib` | PIB per capita PPC do país em 2025, dólar internacional corrente/ano; usado separado do salário. |
+| `hipoteses_cp3.csv` | Cinco linhas com `hipotese`, `status_provisorio` e `evidencia`; regras e mínimos definidos antes dos resultados no notebook. |
+| `cobertura.csv` | Contagens por edição: respostas, salários, sinalizados, país/PIB ausentes e percentual de salários ausentes. |
+| `descritivas_brasil_2025.csv` | Posição, dispersão, quantis, amplitude e assimetria dos salários limpos; inclui IQR em USD. Assimetria é adimensional e `count` é contagem. |
+| `salarios_brasil_por_ano.csv` | Contagens e salários por edição; conferido contra a mediana SQL da Q5. |
+| `modalidades_brasil_2025.csv` | Total de respostas, salários válidos e mediana por modalidade. |
+| `paises_2025.csv` | Uma linha por país com ≥100 salários e PIB disponível; países têm o mesmo peso na correlação de postos. |
+| `linguagens_brasil_2025.csv` | Medianas e contagens por linguagem com ≥30 salários no Brasil/2025; conferido contra Q8. |
+| `pivot_modalidade_edicao.csv` | Medianas por modalidade e edição, em USD/ano. |
+| `resumo_cp3.json` | Indicadores, hipóteses, metadados dos gráficos, Big Idea e SHA-256 do banco usado. |
+| `checklist_cp3.json` | Registro da conferência dos notebooks, SQL, PNGs, PDF e hashes dos artefatos. |
+
+Os arquivos de EDA ficam em `dados/tratados/eda/`, e os gráficos em `figuras/`. A regra 1,5 × IQR identifica candidatos adicionais a outlier na variável já limpa, mas não os remove. O limiar de Spearman ≥0,50 na H4 é um critério operacional descritivo, sem teste de significância.

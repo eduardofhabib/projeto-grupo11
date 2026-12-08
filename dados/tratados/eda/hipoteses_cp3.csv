@@ -1,0 +1,6 @@
+hipotese,status_provisorio,evidencia
+H1,confirmada,"Média de USD 40.775/ano versus mediana de USD 29.126/ano (40,0% acima); n=609. IQR: USD 40.412; 34 candidatos adicionais pela regra 1,5 × IQR, mantidos."
+H2,confirmada,"Mediana 2024: USD 24.243 (n=673); 2025: USD 29.126 (n=609); variação nominal de 20,1%."
+H3,confirmada,"Remoto: USD 36.407/ano, n=278; Híbrido: USD 27.306/ano, n=128. Diferença remoto − híbrido: USD 9.101/ano; sem ajuste por perfil."
+H4,confirmada,"Spearman ρ=0,90 em 41 países; 0 países com n≥100 excluídos por PIB ausente. Associação ecológica entre mediana em USD/ano e PIB em dólar internacional PPC/ano."
+H5,refutada,"Python: USD 27.852/ano, n=306; JavaScript: USD 28.398/ano, n=393. Diferença Python − JavaScript: USD -546/ano; 215 pessoas nos dois grupos."

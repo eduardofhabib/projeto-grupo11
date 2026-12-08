@@ -1,4 +1,4 @@
-name: Validar CP1 e CP2
+name: Validar CP1, CP2 e CP3
 
 on:
   push:
@@ -23,7 +23,9 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Conferir arquivos brutos
         run: python scripts/coletar_dados.py
-      - name: Executar notebooks 01 e 02 em kernels novos
+      - name: Executar notebooks 01, 02 e 03 em kernels novos
         run: python scripts/executar_notebook.py
-      - name: Conferir arquivos finais do CP2 e resultados SQL
-        run: python scripts/verificar_cp2.py
+      - name: Gerar PDF do CP3 com os resultados executados
+        run: python scripts/gerar_pdf_cp3.py
+      - name: Conferir arquivos finais, resultados SQL, gráficos e PDF do CP3
+        run: python scripts/verificar_cp3.py

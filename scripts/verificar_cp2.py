@@ -61,7 +61,8 @@ def main():
     texto = (ROOT / "sql/consultas.sql").read_text(encoding="utf-8")
     blocos = re.split(r"(?m)^-- consulta: (Q\d+)\s*$", texto)
     consultas = dict(zip(blocos[1::2], blocos[2::2]))
-    exigir(list(consultas) == ["Q1", "Q2", "Q3", "Q4"], "Esperadas as consultas Q1 a Q4.")
+    exigir(list(consultas) == [f"Q{i}" for i in range(1, len(consultas) + 1)] and len(consultas) >= 4,
+           "Esperadas pelo menos as consultas Q1 a Q4, em sequência.")
     banco = ROOT / "dados/projeto.db"
     exigir(0 < banco.stat().st_size < 100_000_000, "Banco deve ter menos de 100 MB.")
     exigir(banco.stat().st_size == resumo["tamanho_bytes"], "Tamanho do banco difere do resumo.")
@@ -118,7 +119,7 @@ def main():
     # antes, por executar_notebook.py. Nao substitui essa execucao integral.
     destino = RESULTADOS / "checklist_cp2.json"
     destino.write_text(json.dumps(checklist, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("CP2 conferido: dois notebooks executados, quatro consultas e banco integro.")
+    print(f"Base do CP2 conferida: dois notebooks executados, {len(consultas)} consultas e banco integro.")
     print(f"Registro: {destino.relative_to(ROOT).as_posix()}")
 
 

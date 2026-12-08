@@ -1,4 +1,4 @@
-"""Executa os notebooks 01 e 02, cada um em kernel novo, usando o Python atual."""
+"""Executa os notebooks 01, 02 e 03, cada um em kernel novo, usando o Python atual."""
 import argparse
 import os
 import sys
@@ -32,9 +32,9 @@ def executar(path: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("notebooks", nargs="*", help="Nomes dentro de notebooks/; o padrão executa 01 e 02.")
+    parser.add_argument("notebooks", nargs="*", help="Nomes dentro de notebooks/; o padrão executa 01, 02 e 03.")
     args = parser.parse_args()
-    nomes = args.notebooks or ["01_extracao_integracao.ipynb", "02_etl_sql.ipynb"]
+    nomes = args.notebooks or ["01_extracao_integracao.ipynb", "02_etl_sql.ipynb", "03_eda_visualizacao.ipynb"]
     for nome in nomes:
         caminho = (ROOT / "notebooks" / nome).resolve()
         if not caminho.is_relative_to(ROOT / "notebooks") or caminho.suffix != ".ipynb":

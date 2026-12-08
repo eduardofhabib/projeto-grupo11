@@ -1,6 +1,6 @@
 # Grupo 11 — Mercado de trabalho em TI
 
-**CP2: Banco SQLite e primeiras consultas · Data Science · Engenharia de Software · UniEVANGÉLICA**
+**CP3: Perguntas, hipóteses e rascunho do painel · Data Science · Engenharia de Software · UniEVANGÉLICA**
 
 **Tema:** salários, tecnologias e contexto econômico dos países no Stack Overflow Developer Survey.
 
@@ -11,6 +11,49 @@
 | Eduardo Fernandes Habib Vieira | 2310935 |
 | Nícolas Amaral de Almeida | 2310794 |
 
+
+## CP3 — Entrega da Semana 18
+
+**Repositório:** https://github.com/eduardofhabib/projeto-grupo11
+
+**[PDF do CP3: mudanças, resultados e link do GitHub](docs/CP3%20-%20perguntas%20hipoteses%20e%20rascunho%20do%20painel.pdf)**, no padrão visual dos relatórios anteriores.
+
+- [Notebook 02 concluído](notebooks/02_etl_sql.ipynb): **oito consultas SQL** comentadas e executadas, VIEW final `vw_survey_integrado` e conferência de Q1 e Q5 contra Pandas.
+- [Notebook 03 — versão parcial](notebooks/03_eda_visualizacao.ipynb): **cinco perguntas e hipóteses antes dos resultados**, critérios descritivos, status provisórios e conclusões numéricas; análises univariada, bivariada, temporal e primeira tabela dinâmica por segmento.
+- [Gráficos em PNG](figuras/): cinco gráficos individuais e [rascunho do painel com quatro gráficos](figuras/06_rascunho_painel_cp3.png), com títulos de conclusão, eixos, unidades e fontes. Usamos Matplotlib e Seaborn.
+- Público-alvo e primeira Big Idea em células de texto no notebook 03; resultados e cobertura em [dados/tratados/eda/](dados/tratados/eda/).
+
+**Público-alvo:** estudantes e profissionais de TI no Brasil e equipes de orientação de carreira.
+
+**Big Idea provisória:** na amostra brasileira de 2025, a média salarial fica **40,0% acima da mediana**; use medianas com contexto de país e modalidade para orientar referências de carreira em TI.
+
+| Hipótese | Status provisório | Evidência na amostra |
+|---|---|---|
+| H1: média brasileira pelo menos 20% acima da mediana em 2025 | Confirmada | USD 40.775 versus USD 29.126/ano; n=609 |
+| H2: mediana brasileira de 2025 supera 2024 | Confirmada | USD 24.243 → USD 29.126/ano; +20,1% nominal; n=673 e 609 |
+| H3: remoto supera híbrido no Brasil em 2025 | Confirmada | USD 36.407 versus USD 27.306/ano; n=278 e 128 |
+| H4: PIB PPC e mediana salarial por país têm correlação de postos ≥0,50 | Confirmada | Spearman 0,90 em 41 países de 2025 com ≥100 salários e PIB disponível |
+| H5: Python supera JavaScript no Brasil em 2025 | Refutada | USD 27.852 versus USD 28.398/ano; n=306 e 393; 215 pessoas nos dois grupos |
+
+Esses status seguem critérios descritivos explícitos, sem teste de significância ou interpretação causal. A amostra é voluntária, as linguagens se sobrepõem e as diferenças não foram ajustadas por cargo/experiência. Valores em USD são nominais; o PIB PPC fica em eixo separado e não é divisor do salário.
+
+![Rascunho do painel do CP3](figuras/06_rascunho_painel_cp3.png)
+
+### Checklist do CP3
+
+- [x] Três notebooks executados do início ao fim em kernels novos, sem erro (12, 15 e 10 células de código).
+- [x] Oito consultas cobrem JOIN de três tabelas, GROUP BY/HAVING, CASE WHEN, CTE, janela, texto e qualidade.
+- [x] VIEW final alimenta diretamente a EDA; Q1 e Q5 conferidas com Pandas, e Q8 conferida também no notebook 03.
+- [x] Cinco perguntas e hipóteses antes dos resultados, cada uma com status provisório e evidência numérica.
+- [x] Primeiras análises univariadas e bivariadas, com distribuição, dispersão e outliers.
+- [x] Painel provisório com quatro gráficos e seis PNGs com títulos, eixos, unidades e fonte.
+- [x] Público-alvo e Big Idea em texto no notebook 03.
+- [x] PDF do CP3 com link clicável para o GitHub e registro das mudanças.
+
+Evidências: [checklist_cp3.json](dados/tratados/eda/checklist_cp3.json). O workflow do GitHub executa os três notebooks, gera o PDF e confere os resultados. Para repetir a conferência: `python scripts/verificar_cp3.py`.
+
+Esta é a versão parcial do notebook 03 pedida no CP3. O painel definitivo, o exercício visual antes/depois, o resumo executivo e o pitch continuam para a entrega final. **O envio no AVA é separado da publicação no GitHub.**
+
 ## Continuidade com a atividade de limpeza
 
 A fonte principal é a **edição de 2025**, a mesma do relatório `Relatorio_Grupo11_Limpeza_Dados.pdf`, entregue na atividade da Semana 10. O [notebook anterior do Grupo 11](https://colab.research.google.com/drive/1-DUp1DaCLsMZTkuLy4cOFMzO_mTXMVgW) foi recuperado e suas decisões de limpeza foram reaplicadas no notebook deste repositório. A validação reproduz **49.191 → 47.344 linhas**, **198 colunas antes de acrescentar o ano** e **823 salários sinalizados** em 2025.
@@ -19,14 +62,14 @@ Os números são verificações da continuidade, não uma nova análise explorat
 
 O [PDF do CP1: fontes aprovadas e primeiro merge validado](docs/CP1%20-%20fontes%20aprovadas%20e%20primeiro%20merge%20validado.pdf) apresenta nosso projeto, as fontes, os resultados da integração e a checklist desta entrega.
 
-## CP2 — Nosso banco e as primeiras consultas
+## Banco SQLite — criado no CP2 e concluído no CP3
 
-Nesta etapa, continuamos a integração do CP1 e carregamos os dados tratados no SQLite. O [notebook 01](notebooks/01_extracao_integracao.ipynb) está concluído, com as nove operações de integração registradas e explicadas. O [notebook 02](notebooks/02_etl_sql.ipynb) contém a carga e nossas **quatro primeiras consultas SQL**, todas comentadas e executadas.
+Nesta etapa, continuamos a integração do CP1 e carregamos os dados tratados no SQLite. O [notebook 01](notebooks/01_extracao_integracao.ipynb) está concluído, com as nove operações de integração registradas e explicadas. O [notebook 02](notebooks/02_etl_sql.ipynb) contém a carga e nossas **oito consultas SQL**, todas comentadas e executadas. Q1 a Q4 foram entregues no CP2 e Q5 a Q8 foram acrescentadas no CP3.
 
 O [PDF do CP2: Banco SQLite e primeiras consultas](docs/CP2%20-%20banco%20SQLite%20e%20primeiras%20consultas.pdf) reúne o resumo da entrega, o checklist e o link clicável deste repositório para envio no AVA.
 
 - [Banco SQLite: dados/projeto.db](dados/projeto.db) — **42,96 MB**, incluído no repositório, abaixo do limite de 100 MB.
-- [Consultas comentadas: sql/consultas.sql](sql/consultas.sql) — Q1 a Q4; a Q2 faz JOIN entre três tabelas e a Q3 verifica a qualidade dos dados.
+- [Consultas comentadas: sql/consultas.sql](sql/consultas.sql) — Q1 a Q8; a Q2 faz JOIN entre três tabelas e a Q3 verifica a qualidade dos dados.
 - [Tipos, chaves e view: sql/schema.sql](sql/schema.sql).
 - [Modelo do banco e nossas conferências](docs/modelo_sqlite.md).
 - [Resultados completos e auditorias das consultas](dados/tratados/consultas_sql/).
@@ -47,6 +90,10 @@ A view `vw_survey_integrado` recompõe a integração. Conferimos suas **112.160
 | Q2 | Como consultar respostas, país e contexto econômico com JOIN entre três tabelas? |
 | Q3 | A carga introduziu duplicidades, chaves órfãs ou diferenças em relação ao merge do CP1? |
 | Q4 | Quantas respostas do Brasil temos por modalidade de trabalho e ano, e quantas informaram salário válido? |
+| Q5 | Como variam as medianas brasileiras entre edições? CTE e janelas; conferência com Pandas. |
+| Q6 | Quais países lideram a média por edição? RANK e HAVING com n≥100. |
+| Q7 | Quanto mudou a média nominal nos países com n≥100 nos dois anos? CTE e LAG. |
+| Q8 | Quais linguagens se associam às maiores medianas no Brasil em 2025? CTE recursiva, TRIM e n≥30. |
 
 O banco é reconstruído em um arquivo temporário novo e só substitui o arquivo entregue após passar nas verificações. A repetição da carga não duplica as respostas. SQLite não exige instalação de servidor; usamos o módulo `sqlite3` do Python e `df.to_sql` com nomes e tipos definidos.
 
@@ -98,12 +145,20 @@ No PowerShell, a partir da pasta do projeto:
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/executar_notebook.py
-.\.venv\Scripts\python.exe scripts/verificar_cp2.py
+.\.venv\Scripts\python.exe scripts/gerar_pdf_cp3.py
+.\.venv\Scripts\python.exe scripts/verificar_cp3.py
 ```
 
-O script executa o **notebook 01 (12 células de código)** e depois o **notebook 02 (11 células de código)**, cada um em um kernel novo. Limpa as saídas anteriores, interrompe em caso de erro e salva os notebooks executados. A execução também reconstrói `dados/projeto.db`. Para trabalhar pela interface, abra os dois no VS Code/Jupyter, selecione o Python de `.venv` e use **Restart Kernel and Run All**, primeiro no 01 e depois no 02.
+O script executa os notebooks **01 (12 células de código)**, **02 (15 células)** e **03 (10 células)**, cada um em um kernel novo. Limpa as saídas anteriores, interrompe em caso de erro e salva os notebooks executados. A execução reconstrói `dados/projeto.db`, exporta estatísticas e salva gráficos. Pela interface, use o Python de `.venv` e **Restart Kernel and Run All**, na ordem 01 → 02 → 03.
 
-Depois da execução, `verificar_cp2.py` confere os notebooks salvos, a auditoria das nove operações de integração, as contagens e a integridade do banco entregue. Também executa as quatro consultas diretamente nesse banco e compara seus resultados com os CSVs salvos. O [registro da conferência](dados/tratados/consultas_sql/checklist_cp2.json) inclui os hashes SHA-256 dos arquivos verificados, com quebras de linha LF nos textos, conforme o Git. Essa conferência também roda no GitHub Actions após a execução dos notebooks.
+Depois da execução, `verificar_cp3.py` confere os três notebooks, a auditoria das nove operações de integração, as contagens e a integridade do banco. Executa as oito consultas no banco entregue e compara com os CSVs, além de conferir hipóteses, PNGs e o link clicável do PDF. Os registros incluem hashes SHA-256. `checklist_cp2.json` mantém a conferência da base SQL, atualizada para oito consultas, e `dados/tratados/eda/checklist_cp3.json` reúne a entrega atual. A conferência também roda no GitHub Actions.
+
+Para gerar novamente o PDF com os resultados atuais e conferir a entrega:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/gerar_pdf_cp3.py
+.\.venv\Scripts\python.exe scripts/verificar_cp3.py
+```
 
 Para executar apenas o notebook 02 usando os CSVs tratados já incluídos no repositório:
 
@@ -133,15 +188,18 @@ projeto-grupo11/
 │   └── projeto.db              # banco SQLite do CP2
 ├── notebooks/
 │   ├── 01_extracao_integracao.ipynb
-│   └── 02_etl_sql.ipynb
+│   ├── 02_etl_sql.ipynb
+│   └── 03_eda_visualizacao.ipynb
 ├── sql/
 │   ├── schema.sql              # tipos, chaves, índice e view
-│   └── consultas.sql           # primeiras quatro consultas comentadas
-├── figuras/                   # reservado aos gráficos dos próximos checkpoints
+│   └── consultas.sql           # oito consultas comentadas
+├── figuras/                   # cinco gráficos e rascunho do painel em PNG
 ├── scripts/
 │   ├── coletar_dados.py
 │   ├── executar_notebook.py
-│   └── verificar_cp2.py
+│   ├── verificar_cp2.py
+│   ├── gerar_pdf_cp3.py
+│   └── verificar_cp3.py
 └── docs/
     ├── dicionario_dados.md
     ├── modelo_sqlite.md
@@ -150,7 +208,7 @@ projeto-grupo11/
     └── licencas_e_atribuicao.md
 ```
 
-O notebook 01 está concluído e o notebook 02 atende à versão parcial do CP2. A ampliação para oito ou mais consultas, `03_eda_visualizacao.ipynb`, gráficos, resumo executivo e pitch ficam para as próximas etapas. Os resultados atuais são conferências da carga e primeiros recortes, sem antecipar as interpretações da EDA.
+Os notebooks 01 e 02 estão concluídos; o 03 atende à versão parcial do CP3. Resumo executivo, painel definitivo, antes/depois visual e pitch continuam para a etapa final. Os PDFs CP1 e CP2 preservam o registro histórico das entregas anteriores.
 
 ## Decisões e limitações
 

@@ -1,4 +1,4 @@
-# CP2 — Nosso banco SQLite e as primeiras consultas
+# Banco SQLite — CP2 e conclusão no CP3
 
 Continuamos o mesmo projeto do CP1. Pegamos os arquivos tratados, separamos as informações que se repetem por país e edição e carregamos as respostas em `dados/projeto.db`. O banco entregue tem **42.962.944 bytes (42,96 MB)**, abaixo do limite de 100 MB. Podemos reconstruí-lo executando os notebooks 01 e 02, nessa ordem.
 
@@ -33,7 +33,7 @@ Respostas sem país e `Nomadic` mantêm `country_code = NULL`. Não criamos uma 
 
 A view `vw_survey_integrado` recompõe as respostas com edição, país e PIB. Comparamos as **112.160 linhas** da view com o resultado do CP1, por chave de respondente, código de país, valor do indicador e situação da junção. A presença de uma chave de país não é confundida com a disponibilidade de PIB.
 
-## Nossas quatro consultas
+## Nossas oito consultas
 
 O SQL comentado está em [sql/consultas.sql](../sql/consultas.sql). O notebook lê esse arquivo e executa cada bloco, sem manter uma segunda cópia das consultas.
 
@@ -43,6 +43,10 @@ O SQL comentado está em [sql/consultas.sql](../sql/consultas.sql). O notebook l
 | Q2 | Como consultar respostas, país e PIB por país/ano? | **JOIN entre três tabelas**, `GROUP BY`, `HAVING`; pelo menos 100 salários válidos por grupo |
 | Q3 | A carga introduziu duplicidades, chaves órfãs ou divergências de integração? | **Qualidade de dados**, `LEFT JOIN`, `COUNT DISTINCT`, `CASE WHEN`, nulos e chaves sem par |
 | Q4 | Quantas respostas do Brasil temos por modalidade de trabalho e ano, e quantas têm salário válido? | `CASE WHEN`, `UPPER`, `TRIM`, filtro de país e agrupamentos |
+| Q5 | Mediana no Brasil por edição | CTE; ROW_NUMBER e COUNT OVER; conferência com Pandas |
+| Q6 | Ranking das médias por país e edição | CTE; GROUP BY/HAVING; RANK OVER |
+| Q7 | Variação nominal nos países com n≥100 nos dois anos | CTEs; LAG OVER; comparação entre amostras independentes |
+| Q8 | Medianas por linguagem no Brasil em 2025 | CTE recursiva; TRIM/SUBSTR; DISTINCT; mediana por janelas; n≥30 |
 
 Na Q2, `MAX` recupera o único PIB de cada país/ano. Não somamos o indicador econômico repetido por respondente. Na Q4, opções que mudaram entre as edições continuam separadas em “Outras opções”. As consultas são primeiros recortes de conferência e não demonstram causalidade ou representatividade populacional.
 
@@ -54,21 +58,21 @@ Na Q2, `MAX` recupera o único PIB de cada país/ano. Não somamos o indicador e
 - `PRAGMA integrity_check = ok` e `foreign_key_check` sem ocorrências.
 - Q3 com zero duplicidades, zero países órfãos, zero edições órfãs e zero divergências do merge.
 - As mesmas 18.251 respostas sem observação econômica e 395 com chave encontrada, mas PIB ausente.
-- Q1 igual ao agrupamento em Pandas, com tolerância apenas para arredondamento de ponto flutuante.
+- Q1 e Q5 iguais aos agrupamentos em Pandas, com tolerância apenas para arredondamento de ponto flutuante.
 - View igual ao CP1 em todas as respostas, sem perdas nem multiplicação.
 
-O [resumo de validação](../dados/tratados/consultas_sql/resumo_cp2.json), as saídas `q1.csv` a `q4.csv`, a auditoria de carga e os CSVs do modelo estão em `dados/tratados/`.
+O [resumo de validação](../dados/tratados/consultas_sql/resumo_cp2.json), as saídas `q1.csv` a `q8.csv`, a auditoria de carga e os CSVs do modelo estão em `dados/tratados/`.
 
 ## Como repetimos a carga
 
-Criamos o esquema em um arquivo temporário novo e carregamos com `sqlite3` e `df.to_sql(..., if_exists='append', dtype=...)`. `append` preserva as restrições criadas pelo DDL. A cada execução, esse banco temporário começa vazio; não acrescentamos novamente as respostas ao banco entregue. Só substituímos `dados/projeto.db` após as verificações e as quatro consultas. Isso mantém o banco anterior caso a execução falhe antes da publicação.
+Criamos o esquema em um arquivo temporário novo e carregamos com `sqlite3` e `df.to_sql(..., if_exists='append', dtype=...)`. `append` preserva as restrições criadas pelo DDL. A cada execução, esse banco temporário começa vazio; não acrescentamos novamente as respostas ao banco entregue. Só substituímos `dados/projeto.db` após as verificações e as oito consultas. Isso mantém o banco anterior caso a execução falhe antes da publicação.
 
-O notebook 02 é independente das variáveis do 01; ele lê os arquivos tratados em um kernel novo. O script `scripts/executar_notebook.py` executa os dois em sequência, com um kernel separado para cada um.
+O notebook 02 é independente das variáveis do 01; ele lê os arquivos tratados em um kernel novo. O script `scripts/executar_notebook.py` executa os três notebooks em sequência, com um kernel separado para cada um.
 
 Referências de implementação: [DataFrame.to_sql — Pandas](https://pandas.pydata.org/pandas-docs/version/2.3/reference/api/pandas.DataFrame.to_sql.html) e [chaves estrangeiras — SQLite](https://www.sqlite.org/foreignkeys.html).
 
 ## Escopo da entrega
 
-Esta é a versão parcial exigida no CP2: quatro consultas e banco funcional. O projeto final ainda pede oito ou mais consultas, incluindo CTE e função de janela, além da EDA e das visualizações. A amostra continua voluntária e os salários são autodeclarados. Salário em USD e PIB PPC em dólar internacional têm unidades diferentes e não são divididos diretamente nestas consultas.
+O notebook 02 está concluído no CP3: oito consultas cobrem todos os itens SQL obrigatórios, com a VIEW final `vw_survey_integrado` efetivamente lida pelo notebook 03. Q1 (contagens/média) e Q5 (mediana) concordam com Pandas; Q8 também é conferida na EDA. O notebook 03 e o painel são versões parciais do CP3. A amostra é voluntária, os salários são autodeclarados e USD/ano e dólar internacional PPC são unidades diferentes.
 
 **Prazo do CP2 no AVA: 06/12/2026, às 23h59, horário de Brasília.** O entregável é o link do repositório atualizado.

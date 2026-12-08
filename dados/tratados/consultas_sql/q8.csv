@@ -1,0 +1,21 @@
+linguagem,salarios_validos,mediana_salario_anual_usd
+Elixir,34,49172.5
+Ruby,51,46419.0
+Go,89,39138.0
+Kotlin,56,36771.0
+Bash/Shell (all shells),248,36407.0
+PowerShell,95,32767.0
+Lua,60,32184.0
+SQL,368,30075.0
+C#,150,29126.0
+C,88,28762.0
+JavaScript,393,28398.0
+Python,306,27852.0
+TypeScript,258,27852.0
+Dart,37,27306.0
+HTML/CSS,366,27306.0
+Java,162,27306.0
+Rust,46,26395.5
+PHP,109,25485.0
+C++,84,23819.5
+Delphi,33,21844.0

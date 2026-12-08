@@ -7,4 +7,5 @@
 *.gz binary
 *.db binary
 *.pdf binary
+*.png binary
 dados/brutos/** -text -whitespace
