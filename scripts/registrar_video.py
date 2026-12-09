@@ -39,11 +39,17 @@ def main():
         'eduardo_fala_e_aparece':True,'nicolas_fala_e_aparece':True,
         'acesso_anonimo_verificado':True,'metodo_confirmacao':'declaração manual após assistir e abrir o link sem login',
         'sha256_video_real':digest}
-    (ROOT/'docs/pitch_video/publicacao.json').write_text(json.dumps(estado,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     readme=ROOT/'README.md'; texto=readme.read_text(encoding='utf-8')
     bloco=f'<!-- VIDEO_FINAL_INICIO -->\n**Vídeo final do pitch:** [assistir à gravação de Eduardo e Nícolas]({a.url}).\n<!-- VIDEO_FINAL_FIM -->'
     texto,n=re.subn(r'<!-- VIDEO_FINAL_INICIO -->.*?<!-- VIDEO_FINAL_FIM -->',lambda m:bloco,texto,flags=re.S)
     if n!=1:p.error('Marcador do vídeo não encontrado uma única vez no README.')
+    texto=texto.replace('**O vídeo real com fala e câmera dos dois integrantes ainda precisa ser gravado, publicado e testado sem login.**',
+        '**Vídeo real registrado abaixo, com duração e participação conferidas manualmente pelos integrantes.**')
+    texto=texto.replace('- [ ] Gravar as falas reais, com Eduardo e Nícolas falando e aparecendo em câmera.',
+        '- [x] Gravar as falas reais, com Eduardo e Nícolas falando e aparecendo em câmera.')
+    texto=texto.replace('- [ ] Publicar o vídeo, testar seu link anônimo e registrá-lo no README e texto do AVA.',
+        '- [x] Publicar o vídeo, testar seu link anônimo e registrá-lo no README e texto do AVA.')
+    (ROOT/'docs/pitch_video/publicacao.json').write_text(json.dumps(estado,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     readme.write_text(texto,encoding='utf-8')
     (ROOT/'docs/texto_para_ava.txt').write_text(
         'Grupo 11 — Entrega final de Data Science\nEduardo Fernandes Habib Vieira — RA 2310935\n'
