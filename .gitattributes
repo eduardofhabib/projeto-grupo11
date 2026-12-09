@@ -8,4 +8,6 @@
 *.db binary
 *.pdf binary
 *.png binary
+*.mp4 binary
+*.pptx binary
 dados/brutos/** -text -whitespace

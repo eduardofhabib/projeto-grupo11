@@ -42,10 +42,29 @@ flowchart LR
     B --> C[CREATE TABLE com tipos e chaves]
     C --> D[sqlite3 e df.to_sql]
     D --> E[SQLite temporário]
-    E --> F[Quatro consultas comentadas]
+    E --> F[Oito consultas comentadas]
     F --> G[Integridade, chaves e SQL x Pandas]
     G --> H[dados/projeto.db]
     G --> I[CSVs de resultados e auditorias]
 ```
 
 O notebook 02 lê os dados do 01 em kernel independente. A carga recria o banco em um arquivo temporário, valida as contagens, as chaves e a equivalência com o CP1, e publica o banco final após as consultas. O esquema relacional está em [modelo_sqlite.md](modelo_sqlite.md).
+
+
+## Entrega final: da VIEW à recomendação
+
+```mermaid
+flowchart LR
+    A[dados/projeto.db] --> B[vw_survey_integrado]
+    B --> C[03: cinco perguntas e hipóteses]
+    C --> D[EDA uni, bi, multivariada e sensibilidade]
+    D --> E[Seis gráficos de cinco tipos]
+    E --> F[Antes/depois e painel final]
+    F --> G[Resumo executivo e oito slides]
+    G --> H[Roteiro e vídeo-base de 6min10s]
+    H --> I[Gravação REAL dos dois integrantes]
+    I --> J[Publicar e testar link sem login]
+    J --> K[README e campo de texto do AVA]
+```
+
+O diagrama exportado está em [PDF](diagrama_fluxo.pdf) e [PNG](diagrama_fluxo.png). O notebook 03 consulta a VIEW em modo somente leitura, deriva agrupamentos em memória e salva estatísticas, PNGs e auditoria. Os documentos são gerados por `scripts/gerar_entrega_final.py`. O vídeo-base é apoio sem narração; sua existência não confirma a gravação ou a publicação do pitch real.

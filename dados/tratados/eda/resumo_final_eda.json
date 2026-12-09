@@ -1,0 +1,241 @@
+{
+  "checkpoint": "Entrega final",
+  "versao": "final",
+  "fonte_eda": "vw_survey_integrado",
+  "linhas_view": 112160,
+  "brasil_2025_respostas": 825,
+  "brasil_2025_salarios_validos": 609,
+  "media_brasil_2025_usd": 40775.04761904762,
+  "mediana_brasil_2025_usd": 29126.0,
+  "diferenca_media_mediana_pct": 39.99535679134662,
+  "variacao_mediana_brasil_pct": 20.14189662995505,
+  "spearman_paises_2025": 0.9048303506121936,
+  "paises_elegiveis_2025": 41,
+  "diferenca_remoto_hibrido_usd": 9101.0,
+  "diferenca_python_javascript_usd": -546.0,
+  "big_idea": "Na amostra brasileira de 2025, a média salarial fica 40,0% acima da mediana; use medianas com contexto de país e modalidade para orientar referências de carreira em TI.",
+  "hipoteses": [
+    {
+      "hipotese": "H1",
+      "status_provisorio": "confirmada",
+      "evidencia": "Média de USD 40.775/ano versus mediana de USD 29.126/ano (40,0% acima); n=609. IQR: USD 40.412; 34 candidatos adicionais pela regra 1,5 × IQR, mantidos."
+    },
+    {
+      "hipotese": "H2",
+      "status_provisorio": "confirmada",
+      "evidencia": "Mediana 2024: USD 24.243 (n=673); 2025: USD 29.126 (n=609); variação nominal de 20,1%."
+    },
+    {
+      "hipotese": "H3",
+      "status_provisorio": "confirmada",
+      "evidencia": "Remoto: USD 36.407/ano, n=278; Híbrido: USD 27.306/ano, n=128. Diferença remoto − híbrido: USD 9.101/ano; sem ajuste por perfil."
+    },
+    {
+      "hipotese": "H4",
+      "status_provisorio": "confirmada",
+      "evidencia": "Spearman ρ=0,90 em 41 países; 0 países com n≥100 excluídos por PIB ausente. Associação ecológica entre mediana em USD/ano e PIB em dólar internacional PPC/ano."
+    },
+    {
+      "hipotese": "H5",
+      "status_provisorio": "refutada",
+      "evidencia": "Python: USD 27.852/ano, n=306; JavaScript: USD 28.398/ano, n=393. Diferença Python − JavaScript: USD -546/ano; 215 pessoas nos dois grupos."
+    }
+  ],
+  "figuras": [
+    {
+      "arquivo": "01_distribuicao_salarios_brasil_2025.png",
+      "titulos": [
+        "Média supera a mediana em 40,0% no Brasil"
+      ],
+      "eixos": [
+        {
+          "x": "Salário anual declarado (USD/ano)",
+          "y": "Respondentes (pessoas)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2025; snapshot 01/12/2026. Salários observados após limpeza."
+    },
+    {
+      "arquivo": "02_mediana_brasil_por_edicao.png",
+      "titulos": [
+        "Mediana no Brasil cresce 20,1% de 2024 a 2025"
+      ],
+      "eixos": [
+        {
+          "x": "Edição da pesquisa (ano)",
+          "y": "Mediana salarial (USD/ano)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2024 e 2025; snapshot 01/12/2026. USD correntes; amostras independentes."
+    },
+    {
+      "arquivo": "03_modalidade_brasil_2025.png",
+      "titulos": [
+        "Remoto tem mediana USD 9.101 maior que híbrido"
+      ],
+      "eixos": [
+        {
+          "x": "Mediana salarial (USD/ano)",
+          "y": "Modalidade declarada (categoria)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2025; snapshot 01/12/2026. Salários observados após limpeza."
+    },
+    {
+      "arquivo": "04_pib_e_mediana_paises_2025.png",
+      "titulos": [
+        "Maior PIB PPC acompanha maior mediana salarial\n(ρ=0,90; 41 países)"
+      ],
+      "eixos": [
+        {
+          "x": "PIB per capita PPC (dólar internacional corrente/ano)",
+          "y": "Mediana salarial (USD/ano)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Survey 2025 e Banco Mundial (NY.GDP.PCAP.PP.CD); snapshot 01/12/2026. Países com ≥100 salários."
+    },
+    {
+      "arquivo": "05_linguagens_brasil_2025.png",
+      "titulos": [
+        "Elixir lidera a mediana entre linguagens com ≥30 salários no Brasil"
+      ],
+      "eixos": [
+        {
+          "x": "Mediana salarial (USD/ano)",
+          "y": "Linguagem declarada (categoria)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2025; snapshot 01/12/2026. Salários observados após limpeza. Grupos sobrepostos; 10 maiores medianas, n≥30."
+    },
+    {
+      "arquivo": "07_experiencia_brasil_2025.png",
+      "titulos": [
+        "Mediana de quem programa há mais de 20 anos é 4,0 vezes a de até 5 anos"
+      ],
+      "eixos": [
+        {
+          "x": "Tempo declarado de programação (anos)",
+          "y": "Salário anual declarado (USD/ano)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2025; snapshot 01/12/2026. Salários observados após limpeza. Experiência de programação inclui estudo; extremos mantidos."
+    },
+    {
+      "arquivo": "08_antes_depois_eixo.png",
+      "titulos": [
+        "ANTES: eixo cortado exagera a diferença\nEXEMPLO DIDÁTICO — não usar para decidir",
+        "DEPOIS: remoto supera híbrido em USD 9.101/ano"
+      ],
+      "eixos": [
+        {
+          "x": "Mediana salarial declarada (USD/ano)",
+          "y": "Modalidade (categoria)"
+        },
+        {
+          "x": "Mediana salarial declarada (USD/ano)",
+          "y": "Modalidade (categoria)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2025; snapshot 01/12/2026. Salários observados após limpeza. Mesmos dados; painel esquerdo tem eixo truncado de propósito."
+    },
+    {
+      "arquivo": "06_rascunho_painel_cp3.png",
+      "titulos": [
+        "Média supera a mediana em 40,0% no Brasil",
+        "Mediana no Brasil cresce 20,1% de 2024 a 2025",
+        "Remoto tem mediana USD 9.101 maior que híbrido",
+        "Maior PIB PPC acompanha maior mediana salarial\n(ρ=0,90; 41 países)"
+      ],
+      "eixos": [
+        {
+          "x": "Salário anual declarado (USD/ano)",
+          "y": "Respondentes (pessoas)"
+        },
+        {
+          "x": "Edição da pesquisa (ano)",
+          "y": "Mediana salarial (USD/ano)"
+        },
+        {
+          "x": "Mediana salarial (USD/ano)",
+          "y": "Modalidade declarada (categoria)"
+        },
+        {
+          "x": "PIB per capita PPC (dólar internacional corrente/ano)",
+          "y": "Mediana salarial (USD/ano)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2024/2025 e Banco Mundial; snapshot 01/12/2026.\nBrasil: salários observados limpos. Países: 2025, ≥100 salários e PIB disponível. Amostra voluntária; associação não implica causa."
+    },
+    {
+      "arquivo": "09_painel_final.png",
+      "titulos": [
+        "Média supera a mediana em 40,0% no Brasil",
+        "Mediana no Brasil cresce 20,1% de 2024 a 2025",
+        "Remoto tem mediana USD 9.101 maior que híbrido",
+        "Maior PIB PPC acompanha maior mediana salarial\n(ρ=0,90; 41 países)"
+      ],
+      "eixos": [
+        {
+          "x": "Salário anual declarado (USD/ano)",
+          "y": "Respondentes (pessoas)"
+        },
+        {
+          "x": "Edição da pesquisa (ano)",
+          "y": "Mediana salarial (USD/ano)"
+        },
+        {
+          "x": "Mediana salarial (USD/ano)",
+          "y": "Modalidade declarada (categoria)"
+        },
+        {
+          "x": "PIB per capita PPC (dólar internacional corrente/ano)",
+          "y": "Mediana salarial (USD/ano)"
+        }
+      ],
+      "fonte": "Fonte: Stack Overflow Developer Survey 2024/2025 e Banco Mundial; snapshot 01/12/2026.\nBrasil: salários observados limpos. Países: 2025, ≥100 salários e PIB disponível. Amostra voluntária; associação não implica causa."
+    }
+  ],
+  "sha256_banco": "96326212dd2dc8b87fa3967a76c4e89fcfd72d2adb5768943cdf6a2c80442b35",
+  "tipos_graficos_individuais": {
+    "01_distribuicao_salarios_brasil_2025.png": "histograma",
+    "02_mediana_brasil_por_edicao.png": "linha",
+    "03_modalidade_brasil_2025.png": "barras",
+    "04_pib_e_mediana_paises_2025.png": "dispersão",
+    "05_linguagens_brasil_2025.png": "barras",
+    "07_experiencia_brasil_2025.png": "boxplot"
+  },
+  "experiencia_razao_medianas": 4.0000915583226515,
+  "estratos_remoto_hibrido_com_n_minimo": 4,
+  "estratos_remoto_maior": 3,
+  "sensibilidade_salarios": [
+    {
+      "recorte": "Original positivo",
+      "n": 639,
+      "mediana_usd": 27306.0
+    },
+    {
+      "recorte": "Limpo",
+      "n": 609,
+      "mediana_usd": 29126.0
+    }
+  ],
+  "sensibilidade_paises": [
+    {
+      "minimo_salarios": 50,
+      "paises": 55,
+      "spearman": 0.9309859669105411
+    },
+    {
+      "minimo_salarios": 100,
+      "paises": 41,
+      "spearman": 0.9048303506121936
+    },
+    {
+      "minimo_salarios": 200,
+      "paises": 21,
+      "spearman": 0.8840533106728689
+    }
+  ],
+  "painel_final": "09_painel_final.png",
+  "antes_depois": "08_antes_depois_eixo.png"
+}

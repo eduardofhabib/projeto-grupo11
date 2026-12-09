@@ -1,0 +1,15 @@
+{
+  "tipo": "video_base_sem_narracao",
+  "substitui_gravacao_real": false,
+  "duracao_planejada_segundos": 370,
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "arquivo": "docs/pitch_video/video_base_sem_narracao.mp4",
+  "sha256": "66dc9cff1972f13a02b8371ea74cb0aa28037aa8cd9cf346b72b2db673c11ca2",
+  "tamanho_bytes": 3014389,
+  "participacao_real_dos_integrantes": false,
+  "audio": false
+}

@@ -1,0 +1,87 @@
+{
+  "duracao_planejada_segundos": 370,
+  "tipo": "roteiro_para_gravacao_real",
+  "participacao_real_gravada": false,
+  "blocos": [
+    {
+      "slide": 1,
+      "integrante": "Eduardo",
+      "duracao_planejada_segundos": 35,
+      "titulo": "A média fica 40% acima do salário típico no Brasil",
+      "fala": "Se você fosse negociar seu primeiro salário em tecnologia, usaria uma média encontrada na internet? No nosso recorte do Brasil, ela fica quarenta por cento acima da mediana. Isso já muda bastante a expectativa. Eu sou o Eduardo, e o nosso projeto foi feito com o Nícolas. A gente quer ajudar estudantes e profissionais de TI a comparar salários com mais contexto. A ideia principal é simples: antes de usar um número como referência, olhe o país, a modalidade e o perfil de quem respondeu.",
+      "grafico": null,
+      "inicio_segundos": 0,
+      "fim_segundos": 35
+    },
+    {
+      "slide": 2,
+      "integrante": "Nícolas",
+      "duracao_planejada_segundos": 25,
+      "titulo": "112.160 respostas preservadas, do dado bruto à análise",
+      "fala": "Eu sou o Nícolas. A gente reuniu duas edições da pesquisa pública do Stack Overflow e dados do Banco Mundial. Depois da limpeza e da integração, ficaram cento e doze mil cento e sessenta respostas. Conferimos as junções e os cálculos. No Brasil, em dois mil e vinte e cinco, temos seiscentos e nove salários válidos.",
+      "grafico": null,
+      "inicio_segundos": 35,
+      "fim_segundos": 60
+    },
+    {
+      "slide": 3,
+      "integrante": "Eduardo",
+      "duracao_planejada_segundos": 55,
+      "titulo": "A média brasileira é USD 40.775; a mediana, USD 29.126",
+      "fala": "Aqui aparece o primeiro problema de usar uma referência única. Nesse gráfico, a maior parte dos salários está mais à esquerda, enquanto alguns valores altos esticam a distribuição para a direita. A média chega perto de quarenta mil e oitocentos dólares por ano. A mediana fica em aproximadamente vinte e nove mil e cem. A mediana é o valor que divide as respostas ao meio: metade fica abaixo e metade acima. Por isso, ela é uma referência mais resistente aos valores muito altos. A nossa hipótese era que a média superaria a mediana em pelo menos vinte por cento. No recorte, a diferença chegou a quarenta por cento. Então, para orientar uma negociação, a gente recomenda começar pela mediana e olhar também a faixa dos valores, em vez de tratar a média como salário esperado.",
+      "grafico": "01_distribuicao_salarios_brasil_2025.png",
+      "inicio_segundos": 60,
+      "fim_segundos": 115
+    },
+    {
+      "slide": 4,
+      "integrante": "Nícolas",
+      "duracao_planejada_segundos": 50,
+      "titulo": "A mediana no Brasil sobe 20,1% entre as duas edições",
+      "fala": "Quando comparamos as duas edições, a mediana brasileira passa de cerca de vinte e quatro mil e duzentos para vinte e nove mil e cem dólares anuais. É uma diferença nominal de vinte vírgula um por cento. Mas tem um cuidado essencial: não estamos acompanhando as mesmas pessoas. São grupos diferentes respondendo em anos diferentes. Também não descontamos inflação nem isolamos o efeito do câmbio. Por isso, esse gráfico não permite dizer que cada desenvolvedor recebeu um aumento desse tamanho, nem que houve esse ganho de poder de compra. O resultado confirma a nossa hipótese sobre a mediana observada nas duas amostras. Na prática, ele reforça que a referência precisa ter ano e moeda definidos, além de um número de respostas suficiente para a comparação.",
+      "grafico": "02_mediana_brasil_por_edicao.png",
+      "inicio_segundos": 115,
+      "fim_segundos": 165
+    },
+    {
+      "slide": 5,
+      "integrante": "Eduardo",
+      "duracao_planejada_segundos": 55,
+      "titulo": "Remoto supera híbrido em USD 9.101 por ano na amostra",
+      "fala": "Agora a gente separa os salários por modalidade no Brasil, em dois mil e vinte e cinco. Entre quem declarou trabalho remoto, a mediana ficou em aproximadamente trinta e seis mil e quatrocentos dólares anuais. No grupo híbrido, ficou perto de vinte e sete mil e trezentos. São cerca de nove mil e cem dólares de diferença por ano. Temos duzentos e setenta e oito salários no primeiro grupo e cento e vinte e oito no segundo. Isso descreve os respondentes. Não significa que trocar de modalidade vai provocar esse ganho. Experiência, cargo, empresa e contratação no exterior podem influenciar o resultado. A gente também abriu o recorte por tempo de programação e encontrou diferenças de perfil. Então a recomendação é comparar propostas semelhantes e olhar o pacote total: moeda, vínculo, benefícios e exigência presencial.",
+      "grafico": "03_modalidade_brasil_2025.png",
+      "inicio_segundos": 165,
+      "fim_segundos": 220
+    },
+    {
+      "slide": 6,
+      "integrante": "Nícolas",
+      "duracao_planejada_segundos": 50,
+      "titulo": "Países com maior PIB PPC tendem a ter maior mediana salarial",
+      "fala": "Neste gráfico, cada ponto é um país, e o Brasil está destacado. Selecionamos quarenta e um países com pelo menos cem salários e indicador econômico disponível. A associação entre a posição do país no indicador econômico e na mediana salarial ficou em zero vírgula noventa. Isso mostra uma associação positiva forte dentro desse recorte: países com valores maiores no indicador tendem a apresentar medianas maiores. Mas o indicador é do país, não da renda de cada pessoa. E associação não prova uma causa. Outro cuidado: os salários estão em dólares americanos, enquanto o indicador econômico está em dólares internacionais de paridade de poder de compra. A gente mantém as medidas separadas. Não divide uma pela outra nem afirma que esse gráfico mede o poder de compra do salário.",
+      "grafico": "04_pib_e_mediana_paises_2025.png",
+      "inicio_segundos": 220,
+      "fim_segundos": 270
+    },
+    {
+      "slide": 7,
+      "integrante": "Eduardo",
+      "duracao_planejada_segundos": 60,
+      "titulo": "Três decisões melhores: referência, proposta e tecnologia",
+      "fala": "A partir dessas evidências, a gente propõe três ações. Primeiro, para quem orienta carreira: montar referências com mediana e faixa de salários, separando país, modalidade e experiência, sempre mostrando quantas pessoas responderam. Segundo, para quem vai negociar uma proposta: comparar o pacote inteiro. Dois valores parecidos podem ter riscos e benefícios diferentes quando mudam a moeda, o contrato e a frequência presencial. Terceiro, para quem está escolhendo o que estudar: combinar salários com vagas, fundamentos e interesse de carreira. A nossa hipótese de que usuários de Python teriam mediana maior que os de JavaScript foi refutada: os valores ficaram próximos, com Python um pouco abaixo. Além disso, duzentas e quinze pessoas aparecem nos dois grupos. Uma linguagem, sozinha, não explica a remuneração. O objetivo dessas ações é reduzir comparações enganosas, e não transformar uma pesquisa voluntária numa tabela de salário garantido.",
+      "grafico": null,
+      "inicio_segundos": 270,
+      "fim_segundos": 330
+    },
+    {
+      "slide": 8,
+      "integrante": "Nícolas",
+      "duracao_planejada_segundos": 40,
+      "titulo": "Use os dados como referência contextual, com seus limites",
+      "fala": "Para fechar, a pesquisa é voluntária, os salários são autodeclarados e há respostas sem salário. A limpeza também influencia os valores: quando mantemos todos os salários positivos, a mediana brasileira fica um pouco menor. Os resultados ajudam a comparar referências, mas não representam automaticamente todos os profissionais de TI. A mensagem que fica é esta: use a mediana com contexto. Antes de decidir, confira quem está sendo comparado, em qual ano e em qual moeda. Obrigado. O repositório reúne os dados, os notebooks e as conferências.",
+      "grafico": null,
+      "inicio_segundos": 330,
+      "fim_segundos": 370
+    }
+  ]
+}

@@ -8,3 +8,5 @@ Thumbs.db
 *.db-journal
 *.db-wal
 *.db-shm
+docs/pitch_video/gravacoes/
+docs/pitch_video/trabalho/

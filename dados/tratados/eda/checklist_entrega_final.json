@@ -1,0 +1,72 @@
+{
+  "etapa": "Entrega final",
+  "artefatos_tecnicos": "ok",
+  "entrega_completa": false,
+  "historico_verificado_ate": "3722c759f3c10f419a7aa48943a9e56bd77fec08",
+  "notebooks": {
+    "01_extracao_integracao.ipynb": {
+      "celulas_executadas": 12,
+      "erros": 0
+    },
+    "02_etl_sql.ipynb": {
+      "celulas_executadas": 15,
+      "erros": 0
+    },
+    "03_eda_visualizacao.ipynb": {
+      "celulas_executadas": 13,
+      "erros": 0
+    }
+  },
+  "graficos_individuais": 6,
+  "tipos": [
+    "barras",
+    "boxplot",
+    "dispersão",
+    "histograma",
+    "linha"
+  ],
+  "pngs_notebook": 9,
+  "graficos_painel_final": 4,
+  "resumo_executivo_paginas": 1,
+  "slides": 8,
+  "video_base_duracao_segundos": 370.0,
+  "video_real": {
+    "status": "aguardando_gravacao_real_e_publicacao",
+    "url": null,
+    "duracao_segundos": null,
+    "eduardo_fala_e_aparece": false,
+    "nicolas_fala_e_aparece": false,
+    "acesso_anonimo_verificado": false,
+    "observacao": "O usuário escolheu receber vídeo-base e roteiro para gravar as falas reais. O vídeo-base sem narração não é o pitch final."
+  },
+  "historico_contribuicoes": {
+    "Eduardo": {
+      "commits": 8,
+      "commits_com_alteracoes": 8
+    },
+    "Nícolas": {
+      "commits": 1,
+      "commits_com_alteracoes": 0
+    }
+  },
+  "pendencias": [
+    "Gravar falas e câmera dos dois, publicar o vídeo real e registrar/testar seu link.",
+    "Nícolas precisa registrar uma contribuição real com alterações, por sua própria conta."
+  ],
+  "sha256_artefatos": {
+    "figuras/01_distribuicao_salarios_brasil_2025.png": "52e92eeec0f731b3f01f005189f5aea469a15d7f05259f0f81984a1ebe35cfb3",
+    "figuras/02_mediana_brasil_por_edicao.png": "920355b9ba31157edbe18bd9845cf3674881816bb7c364e967c9d5a5753cf4bf",
+    "figuras/03_modalidade_brasil_2025.png": "c646f5c6f655d8251565e7bcc4e2e4fd77bae9d67c755a19d45c04fc9266a8cf",
+    "figuras/04_pib_e_mediana_paises_2025.png": "06f4f1b4373146d644cf67657ce992a0a6f8bfd3e2643eb67ddb50243f5ac0a2",
+    "figuras/05_linguagens_brasil_2025.png": "4f9b3fd7497fc0cc680711dd37da42af9031768073d0fed6157bcd0bc96c39a0",
+    "figuras/07_experiencia_brasil_2025.png": "1b54edf99e361e599392c8b081f4c177e0f00d944b8073ff631f5beb8a9a58f3",
+    "figuras/08_antes_depois_eixo.png": "038a0af78723f385c85a0bb455895971d4e93f88f4ac121cd38eb4be8f8e2e60",
+    "figuras/06_rascunho_painel_cp3.png": "b6f0ed5efb6a3fba869a3a5b002ca2e1ebf8733b225c0fc5e598121773877803",
+    "figuras/09_painel_final.png": "b565be9394b51a98138fdac42f2f95e1a0514bf32f3d5c407b1498514277b02d",
+    "docs/resumo_executivo.pdf": "209ccf38626569a17167f5bbb2cc588bef810bc23ea616198a90f3656faae419",
+    "docs/pitch_slides.pdf": "2ed63c01c98e340d9d46cadb3525497a3efdb57f156fb82fb633fa6ae6ae6a27",
+    "docs/roteiro_pitch.pdf": "f6412dd2044b2d66790543b6c424f859c58f4fe73e052dec01d1d945c8b04aa6",
+    "docs/pitch_video/video_base_sem_narracao.mp4": "66dc9cff1972f13a02b8371ea74cb0aa28037aa8cd9cf346b72b2db673c11ca2",
+    "dados/tratados/eda/resumo_final_eda.json": "c160a4513a86fa01828b09cf326e5e2f7b202acae97ee31356aada2c8dfe38a0"
+  }
+}

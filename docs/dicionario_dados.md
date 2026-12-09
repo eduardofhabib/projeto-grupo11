@@ -95,3 +95,19 @@ O notebook 03 lê `vw_survey_integrado` em modo somente leitura e deriva os reco
 | `checklist_cp3.json` | Registro da conferência dos notebooks, SQL, PNGs, PDF e hashes dos artefatos. |
 
 Os arquivos de EDA ficam em `dados/tratados/eda/`, e os gráficos em `figuras/`. A regra 1,5 × IQR identifica candidatos adicionais a outlier na variável já limpa, mas não os remove. O limiar de Spearman ≥0,50 na H4 é um critério operacional descritivo, sem teste de significância.
+
+
+## Aprofundamentos da entrega final
+
+| Campo / arquivo | Regra / conteúdo |
+|---|---|
+| `experiencia_grupo` | Anos de programação limpos: até 5; >5 a 10; >10 a 20; >20 a 50. Inclui estudo; não é sinônimo de experiência profissional. Ausentes não recebem faixa. |
+| `experiencia_brasil_2025.csv` | n e mediana salarial, em USD/ano, por faixa de tempo de programação. |
+| `experiencia_modalidade_contagens.csv` | Número de salários em cada combinação de faixa e modalidade. |
+| `experiencia_modalidade_medianas.csv` | Mediana salarial em USD/ano por combinação. A síntese remoto/híbrido exige ao menos 10 salários em cada grupo do estrato. |
+| `sensibilidade_salarios.csv` | Compara salários originais positivos com salários limpos: contagens e medianas em USD/ano. O recorte original pode conter valores inferiores a USD 1.000. |
+| `sensibilidade_paises.csv` | Países e correlação de postos com mínimos de 50, 100 e 200 salários por país em 2025, sempre exigindo PIB disponível. |
+| `resumo_final_eda.json` | Indicadores, hipóteses, tipos de gráfico, metadados, sensibilidade e hash do banco. |
+| `checklist_entrega_final.json` | Conferência técnica e pendências reais: vídeo, acesso e contribuição por integrante. |
+
+No antes/depois, os dados são os mesmos; o painel ruim começa em USD 25.000 apenas para demonstrar o efeito enganoso de um eixo truncado. O painel final usa os gráficos analíticos corretos. Os arquivos `resumo_cp3.json` e `checklist_cp3.json` conservam nomes do checkpoint; a entrega atual usa `resumo_final_eda.json` e `checklist_entrega_final.json`.

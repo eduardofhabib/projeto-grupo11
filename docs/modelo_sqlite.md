@@ -73,6 +73,6 @@ Referências de implementação: [DataFrame.to_sql — Pandas](https://pandas.py
 
 ## Escopo da entrega
 
-O notebook 02 está concluído no CP3: oito consultas cobrem todos os itens SQL obrigatórios, com a VIEW final `vw_survey_integrado` efetivamente lida pelo notebook 03. Q1 (contagens/média) e Q5 (mediana) concordam com Pandas; Q8 também é conferida na EDA. O notebook 03 e o painel são versões parciais do CP3. A amostra é voluntária, os salários são autodeclarados e USD/ano e dólar internacional PPC são unidades diferentes.
+O notebook 02 foi concluído no CP3: oito consultas cobrem todos os itens SQL obrigatórios, com a VIEW final `vw_survey_integrado` efetivamente lida pelo notebook 03. Q1 (contagens/média) e Q5 (mediana) concordam com Pandas; Q8 também é conferida na EDA. Na entrega final, o notebook 03 e o painel estão concluídos, com aprofundamento por experiência e sensibilidade aos filtros. A amostra é voluntária, os salários são autodeclarados e USD/ano e dólar internacional PPC são unidades diferentes.
 
 **Prazo do CP2 no AVA: 06/12/2026, às 23h59, horário de Brasília.** O entregável é o link do repositório atualizado.

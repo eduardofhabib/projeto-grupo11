@@ -39,3 +39,10 @@ As fontes usadas são as sugeridas expressamente para o Grupo 11. Não foi ident
 O CP1 foi ampliado para concluir todas as operações de integração do notebook 01. No CP2, acrescentamos `02_etl_sql.ipynb`, `sql/schema.sql`, `sql/consultas.sql` e `dados/projeto.db`, com as primeiras quatro consultas executadas. A documentação do banco e das verificações está em [modelo_sqlite.md](modelo_sqlite.md).
 
 No CP3, concluímos o notebook 02 com oito consultas e conferências SQL × Pandas, e criamos a versão parcial do notebook 03 com cinco hipóteses, primeiras análises, público-alvo, Big Idea e painel de quatro gráficos. Os seis PNGs estão em `figuras/`, e o PDF do CP3 segue o padrão dos anteriores. Os três notebooks foram executados em kernels novos, sem erro. Painel definitivo, antes/depois visual, análise de sensibilidade, resumo executivo e pitch continuam para a entrega final. O prazo do CP2 informado na tarefa é **06/12/2026, às 23h59**. O envio no AVA é separado da publicação do repositório; esta atualização não registra um envio que não foi verificado.
+
+
+## Situação na entrega final
+
+Os três notebooks e os documentos técnicos foram concluídos. O notebook 03 inclui seis gráficos individuais de cinco tipos, análise por tempo de programação, estratificação por modalidade, sensibilidade aos filtros, antes/depois e painel final. O resumo executivo tem uma página e dois gráficos; há oito slides PDF/PPTX e roteiro com falas e tempo por integrante.
+
+O usuário escolheu receber vídeo-base e roteiro para os integrantes gravarem. Por isso, o vídeo-base de 6min10s não é apresentado como pitch real. Ainda faltam gravação com voz/câmera dos dois, publicação, teste de acesso anônimo e inserção do link. O histórico também requer contribuição efetiva de Nícolas: seu commit existente não altera arquivos. Não foi produzido commit ou revisão fictícia em seu nome. Os próximos passos estão em `contribuicoes.md` e `pitch_video/LEIA-ME.md`.

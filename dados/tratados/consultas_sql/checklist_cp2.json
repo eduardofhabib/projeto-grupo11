@@ -66,8 +66,8 @@
   "sha256_arquivos_verificados": {
     "sql/consultas.sql": "f9229324884ecbcdd9b195ecc945a045a62e29a5507fb797e33bd397d4a8aa10",
     "sql/schema.sql": "0c482128bc87be9dd1e862fde66fdfb98b33fac4da23b898286aa54fe69e186e",
-    "notebooks/01_extracao_integracao.ipynb": "be98a029bee6a9211a45aee8957441a181a1a108b98731209818775ff3b7cefc",
-    "notebooks/02_etl_sql.ipynb": "a0973f1532fd96d184f054215363dfa272b2b0b315b4c6a07f11a4199067fe29",
+    "notebooks/01_extracao_integracao.ipynb": "68b9cb4e262595cbc7260013b7b07986a9154e3785f1c5e30aac84cb3523cf26",
+    "notebooks/02_etl_sql.ipynb": "9a771da830672cc56615629faf87e0cae4f75e12a0049dfe8f656564abe7e567",
     "dados/tratados/survey_integrado_2024_2025.csv.gz": "62e1dd2bd14e8c588913df2cee84ceb98db8e7695448c018fa695d00a32dacec",
     "dados/tratados/pib_ppc_pais_ano.csv": "fd3154cecf94d49b523949661173bc1361942413a153dc276a618d0e4367badf",
     "dados/tratados/campos_e_schemas.csv": "b32049e406578a105f6137dbcbe6bc38f298aaea3276f973bcd502c38b03f26f",

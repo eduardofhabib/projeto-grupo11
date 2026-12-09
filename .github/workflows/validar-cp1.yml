@@ -1,4 +1,4 @@
-name: Validar CP1, CP2 e CP3
+name: Validar artefatos da entrega final
 
 on:
   push:
@@ -14,8 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.10'
           cache: pip
@@ -25,7 +27,7 @@ jobs:
         run: python scripts/coletar_dados.py
       - name: Executar notebooks 01, 02 e 03 em kernels novos
         run: python scripts/executar_notebook.py
-      - name: Gerar PDF do CP3 com os resultados executados
-        run: python scripts/gerar_pdf_cp3.py
-      - name: Conferir arquivos finais, resultados SQL, gráficos e PDF do CP3
-        run: python scripts/verificar_cp3.py
+      - name: Gerar resumo executivo, slides, roteiro e diagrama
+        run: python scripts/gerar_entrega_final.py
+      - name: Conferir artefatos e registrar pendências de vídeo e contribuição
+        run: python scripts/verificar_entrega_final.py
