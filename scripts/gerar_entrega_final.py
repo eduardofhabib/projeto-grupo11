@@ -30,6 +30,11 @@ REPO='https://github.com/eduardofhabib/projeto-grupo11'
 NAVY='#153049'; TEAL='#087F8C'; LIGHT='#EFF5F9'; GRAY='#52667A'
 
 
+def video_publicado():
+    path = VIDEO/'publicacao.json'
+    return json.loads(path.read_text(encoding='utf-8')).get('url') if path.exists() else None
+
+
 def fmt(x,casas=0):
     return f'{x:,.{casas}f}'.replace(',','_').replace('.',',').replace('_','.')
 
@@ -174,6 +179,8 @@ def executivo(resumo):
     texto(c,'Amostra voluntária e salários autodeclarados; ausência de salários; cortes de limpeza; sem ajuste completo por cargo/empresa, inflação ou câmbio. Em 2025: 609 salários limpos no Brasil. Remoto n=278; híbrido n=128. Não generalizamos para toda a população nem inferimos causalidade.',43,y,w-86,8)
     texto(c,'Fonte dos dois gráficos: Stack Overflow Developer Survey 2025, snapshot de 01/12/2026; variável salarial limpa, sem imputação. Contexto entre países: Banco Mundial, NY.GDP.PCAP.PP.CD. USD e dólar internacional PPC são unidades distintas.',43,62,w-86,7)
     texto(c,f'<link href="{REPO}" color="{TEAL}"><u>{REPO}</u></link>',43,30,w-86,8)
+    if video_publicado():
+        texto(c,f'Apresentação: <link href="{video_publicado()}" color="{TEAL}"><u>{video_publicado()}</u></link>',43,17,w-86,8)
     c.save()
 
 
@@ -224,6 +231,8 @@ def slides_pdf(roteiro):
             for i,txt in enumerate(itens): texto(c,txt,68,523-i*73,1140,23)
             texto(c,'Antes de decidir: quem, onde, quando e em qual moeda?',65,183,1150,25,TEAL,True)
             texto(c,f'<link href="{REPO}" color="{TEAL}"><u>{REPO}</u></link>',65,123,1150,18)
+            if video_publicado():
+                texto(c,f'Vídeo: <link href="{video_publicado()}" color="{TEAL}"><u>{video_publicado()}</u></link>',65,94,1150,16)
         c.setStrokeColor(colors.HexColor('#DFE8F0')); c.line(52,68,1228,68)
         fonte='Stack Overflow Developer Survey 2024/2025 e Banco Mundial · Snapshot 01/12/2026 · Amostra voluntária'
         texto(c,fonte,52,52,1110,10,GRAY)
@@ -319,6 +328,9 @@ def main():
     resumo=json.loads((OUT/'resumo_final_eda.json').read_text(encoding='utf-8'))
     figuras_executivo(); executivo(resumo)
     r=roteiro(); slides_pdf(r); roteiro_arquivos(r); diagrama()
+    if video_publicado():
+        from gerar_documento_ava import main as documento_ava
+        documento_ava()
     print('Gerados: resumo executivo (1 página), 8 slides PDF/PPTX, roteiro PDF/MD e diagrama PDF/PNG.')
 
 

@@ -2,7 +2,7 @@
   "etapa": "Entrega final",
   "artefatos_tecnicos": "ok",
   "entrega_completa": false,
-  "historico_verificado_ate": "3722c759f3c10f419a7aa48943a9e56bd77fec08",
+  "historico_verificado_ate": "acbcf5a360b2613620654d86799fcf9fb7681dce",
   "notebooks": {
     "01_extracao_integracao.ipynb": {
       "celulas_executadas": 12,
@@ -31,18 +31,35 @@
   "slides": 8,
   "video_base_duracao_segundos": 370.0,
   "video_real": {
-    "status": "aguardando_gravacao_real_e_publicacao",
-    "url": null,
-    "duracao_segundos": null,
-    "eduardo_fala_e_aparece": false,
-    "nicolas_fala_e_aparece": false,
+    "status": "publicado_com_acesso_e_duracao_verificados",
+    "url": "https://youtu.be/__2wqp0l3gw",
+    "duracao_segundos": 375,
+    "eduardo_fala_e_aparece": true,
+    "nicolas_fala_e_aparece": true,
     "acesso_anonimo_verificado": false,
-    "observacao": "O usuário escolheu receber vídeo-base e roteiro para gravar as falas reais. O vídeo-base sem narração não é o pitch final."
+    "confirmacao_participacao": "Em 09/12/2026, o usuário confirmou: Sim, os dois falam e aparecem. Identidades e falas não foram reconhecidas automaticamente.",
+    "observacao": "Apresentação real informada pelo grupo. O vídeo-base de ensaio é mantido somente como material de apoio histórico.",
+    "acesso_sem_autenticacao_verificado": true,
+    "verificacao_youtube": {
+      "url": "https://youtu.be/__2wqp0l3gw",
+      "video_id": "__2wqp0l3gw",
+      "titulo": "Entrega final — Grupo 11",
+      "canal": "Eduardo",
+      "duracao_segundos": 375,
+      "duracao_formatada": "6min15s",
+      "nao_listado": true,
+      "privado": false,
+      "player_status": "OK",
+      "http_status": 200,
+      "acesso_sem_autenticacao_verificado": true,
+      "metodo": "GET sem cookies/login; metadados do player YouTube com status OK. Não usa navegador nem identifica participantes.",
+      "verificado_em": "2026-12-09T18:34:24-03:00"
+    }
   },
   "historico_contribuicoes": {
     "Eduardo": {
-      "commits": 8,
-      "commits_com_alteracoes": 8
+      "commits": 10,
+      "commits_com_alteracoes": 10
     },
     "Nícolas": {
       "commits": 1,
@@ -50,7 +67,6 @@
     }
   },
   "pendencias": [
-    "Gravar falas e câmera dos dois, publicar o vídeo real e registrar/testar seu link.",
     "Nícolas precisa registrar uma contribuição real com alterações, por sua própria conta."
   ],
   "sha256_artefatos": {
@@ -63,8 +79,10 @@
     "figuras/08_antes_depois_eixo.png": "038a0af78723f385c85a0bb455895971d4e93f88f4ac121cd38eb4be8f8e2e60",
     "figuras/06_rascunho_painel_cp3.png": "b6f0ed5efb6a3fba869a3a5b002ca2e1ebf8733b225c0fc5e598121773877803",
     "figuras/09_painel_final.png": "b565be9394b51a98138fdac42f2f95e1a0514bf32f3d5c407b1498514277b02d",
-    "docs/resumo_executivo.pdf": "209ccf38626569a17167f5bbb2cc588bef810bc23ea616198a90f3656faae419",
-    "docs/pitch_slides.pdf": "2ed63c01c98e340d9d46cadb3525497a3efdb57f156fb82fb633fa6ae6ae6a27",
+    "docs/resumo_executivo.pdf": "be0eb36be57e15c2a3aa4939115acd2e82317700c5fe39530266fb0424a3a124",
+    "docs/pitch_slides.pdf": "87d330a3b06db75a742873f9eedb4a6368bcec206c080a2abecbb5a7f26e3427",
+    "docs/entrega_final_ava.pdf": "4f4cbd699fc55d1663755dfd3301c6ea9b23f022d5757087888d5d9938332a1f",
+    "docs/pitch_video/publicacao.json": "084d8ee7be64748a2b3c98ed043790723b9b4c459d938c44374b270597f26ab9",
     "docs/roteiro_pitch.pdf": "f6412dd2044b2d66790543b6c424f859c58f4fe73e052dec01d1d945c8b04aa6",
     "docs/pitch_video/video_base_sem_narracao.mp4": "66dc9cff1972f13a02b8371ea74cb0aa28037aa8cd9cf346b72b2db673c11ca2",
     "dados/tratados/eda/resumo_final_eda.json": "c160a4513a86fa01828b09cf326e5e2f7b202acae97ee31356aada2c8dfe38a0"

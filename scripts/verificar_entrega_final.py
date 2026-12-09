@@ -101,15 +101,25 @@ def main():
     for nome in ['dicionario_dados.md','fluxo_etl.md','diagrama_fluxo.pdf','diagrama_fluxo.png','roteiro_pitch.md','roteiro_pitch.pdf','pitch_slides.pptx']:
         exigir((ROOT/'docs'/nome).is_file(),f'Arquivo ausente: {nome}')
     estado=json.loads((VIDEO/'publicacao.json').read_text(encoding='utf-8'))
-    video_ok=(estado.get('status')=='registrado_com_conferencia_manual' and bool(estado.get('url')) and
-        all(estado.get(k) for k in ['eduardo_fala_e_aparece','nicolas_fala_e_aparece','acesso_anonimo_verificado']) and
-        300<=estado.get('duracao_segundos',0)<=420)
+    video_ok=(estado.get('status') in {'registrado_com_conferencia_manual','publicado_com_acesso_e_duracao_verificados'}
+        and bool(estado.get('url'))
+        and all(estado.get(k) for k in ['eduardo_fala_e_aparece','nicolas_fala_e_aparece'])
+        and (estado.get('acesso_anonimo_verificado') or estado.get('acesso_sem_autenticacao_verificado'))
+        and 300 <= (estado.get('duracao_segundos') or 0) <= 420)
+    exigir(estado['url'] in (ROOT/'README.md').read_text(encoding='utf-8'),'Link do vídeo ausente no README.')
+    exigir(estado['url'] in (ROOT/'docs/texto_para_ava.txt').read_text(encoding='utf-8'),'Link do vídeo ausente no texto do AVA.')
+    entrega=ROOT/'docs/entrega_final_ava.pdf'
+    pdf_entrega=PdfReader(entrega)
+    exigir(len(pdf_entrega.pages)==1,'Documento do AVA deve ter uma página.')
+    links=[a.get_object().get('/A',{}).get('/URI','') for p in pdf_entrega.pages for a in p.get('/Annots',[])]
+    exigir(estado['url'] in links and 'https://github.com/eduardofhabib/projeto-grupo11' in links,
+        'Documento do AVA precisa ter os dois links clicáveis.')
     contribuicoes=audit_contribuicoes()
     contribuicoes_ok=all(v['commits_com_alteracoes']>0 for v in contribuicoes.values())
     pendencias=[]
-    if not video_ok:pendencias.append('Gravar falas e câmera dos dois, publicar o vídeo real e registrar/testar seu link.')
+    if not video_ok:pendencias.append('Conferir duração, acesso sem login e participação dos dois no vídeo publicado.')
     if not contribuicoes_ok:pendencias.append('Nícolas precisa registrar uma contribuição real com alterações, por sua própria conta.')
-    arquivos += [executivo,slides,ROOT/'docs/roteiro_pitch.pdf',filme,EDA/'resumo_final_eda.json']
+    arquivos += [executivo,slides,entrega,VIDEO/'publicacao.json',ROOT/'docs/roteiro_pitch.pdf',filme,EDA/'resumo_final_eda.json']
     registro={'etapa':'Entrega final','artefatos_tecnicos':'ok','entrega_completa':not pendencias,
         'historico_verificado_ate':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'notebooks':notebooks,'graficos_individuais':len(tipos),'tipos':sorted(set(tipos.values())),

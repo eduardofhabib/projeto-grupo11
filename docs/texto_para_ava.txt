@@ -1,8 +1,10 @@
-Grupo 11 — Entrega final de Data Science
+Entrega final — Grupo 11 | Data Science
+Tema: Mercado de trabalho em TI
+
 Eduardo Fernandes Habib Vieira — RA 2310935
 Nícolas Amaral de Almeida — RA 2310794
 
 Repositório: https://github.com/eduardofhabib/projeto-grupo11
-Vídeo do pitch: PENDENTE — gravar a participação real dos dois, publicar e inserir o link testado sem login.
+Vídeo do pitch (6min15s): https://youtu.be/__2wqp0l3gw
 
-Não enviar esta versão antes de substituir a pendência pelo link real do vídeo.
+O repositório contém os três notebooks concluídos, oito consultas SQL, banco SQLite, dicionário e diagrama do pipeline, gráficos com antes/depois e painel final, resumo executivo de uma página, slides do pitch e README com fontes e instruções de execução.

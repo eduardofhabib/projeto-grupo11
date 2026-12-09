@@ -1,9 +1,26 @@
 {
-  "status": "aguardando_gravacao_real_e_publicacao",
-  "url": null,
-  "duracao_segundos": null,
-  "eduardo_fala_e_aparece": false,
-  "nicolas_fala_e_aparece": false,
+  "status": "publicado_com_acesso_e_duracao_verificados",
+  "url": "https://youtu.be/__2wqp0l3gw",
+  "duracao_segundos": 375,
+  "eduardo_fala_e_aparece": true,
+  "nicolas_fala_e_aparece": true,
   "acesso_anonimo_verificado": false,
-  "observacao": "O usuário escolheu receber vídeo-base e roteiro para gravar as falas reais. O vídeo-base sem narração não é o pitch final."
+  "confirmacao_participacao": "Em 09/12/2026, o usuário confirmou: Sim, os dois falam e aparecem. Identidades e falas não foram reconhecidas automaticamente.",
+  "observacao": "Apresentação real informada pelo grupo. O vídeo-base de ensaio é mantido somente como material de apoio histórico.",
+  "acesso_sem_autenticacao_verificado": true,
+  "verificacao_youtube": {
+    "url": "https://youtu.be/__2wqp0l3gw",
+    "video_id": "__2wqp0l3gw",
+    "titulo": "Entrega final — Grupo 11",
+    "canal": "Eduardo",
+    "duracao_segundos": 375,
+    "duracao_formatada": "6min15s",
+    "nao_listado": true,
+    "privado": false,
+    "player_status": "OK",
+    "http_status": 200,
+    "acesso_sem_autenticacao_verificado": true,
+    "metodo": "GET sem cookies/login; metadados do player YouTube com status OK. Não usa navegador nem identifica participantes.",
+    "verificado_em": "2026-12-09T18:34:24-03:00"
+  }
 }
